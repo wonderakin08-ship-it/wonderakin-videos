@@ -13,10 +13,11 @@
 | 25 დეკემბერი, 20:33 | 1-5 | 1, 2, 5 კარგია; 4 მონტაჟში; 3 თავიდან |
 | 25 დეკემბერი, 20:50 | 3 (ახალი), 21, 22 | 3 კარგია; 21 და 22 მონტაჟში |
 | 25 დეკემბერი, 21:07 | 23, 24, 25 | 23 და 25 კარგია; 24 თავიდან |
+| 25 დეკემბერი, 21:24 | 24 (ახალი), 26, 27 | 24 და 27 კარგია; 26 თავიდან |
 
-**შემდეგი შემოწმება:** 25 დეკემბერი, 21:22.
+**შემდეგი შემოწმება:** 26 დეკემბერი, 16:20. დღეს დამხმარემ დაასრულა.
 
-**ახლა რა გააკეთო:** ჯერ 24 თავიდან, ქვემოთ მოცემული ახალი ტექსტით. მერე 26 და 27.
+**ახლა რა გააკეთო:** ჯერ 26 თავიდან, ქვემოთ მოცემული ახალი ტექსტით. მერე 28 და 29.
 
 ## პასუხები
 
@@ -30,15 +31,17 @@
 | 21 | მონტაჟში გასწორდება | თვალები, ყურები და ამოოხვრა სწორია. 2,7 წამზე ჩამოვარდნილი თოვლის გუნდა ქრება, ამიტომ კლიპს 2,6 წამზე ვჭრი. | გადავამოწმე, ვეთანხმები: თოვლის ნატეხი სტაფილოს ქვეშ 2,6-2,7 წმ-ზე ქრება. ეს გამომრჩა. |
 | 22 | მონტაჟში გასწორდება | 0,2 წამზე გასი კადრის შიგნით ერთბაშად ჩნდება, კიდიდან არ შემოდის. პირველ 0,4 წამს ვჭრი. დანარჩენი კარგია: ერთი ბატი, ერთი ბოთლი, ნაფეხურები რჩება. | გადავამოწმე, ვეთანხმები: 0,21 წმ-ზე გასი ხის წინ ერთბაშად ჩნდება. ეს გამომრჩა, ამიერიდან შემოსვლის პირველ 10 კადრს სათითაოდ ვნახავ. |
 | 23 | კარგია | ბოთლი ერთია, პირდაპირ ეცემა და თოვლში რჩება. ჯერ ხედავს, მერე ფრთებს შლის. კლიპ 22-ს კარგად ებმის. | |
-| 24 | **თავიდან** | 1,7-2,0 წამზე (კადრები 41-48) პიკო ჰაერში ეკიდება: ორივე ფეხი თოვლს მოშორებულია და მარჯვნივ მიფრინავს, თუმცა გასი მარცხნივ ქაჩავს. ტექსტი შევცვალე, სიგრძე 4 წამია. | გადავამოწმე, ვეთანხმები: 1,5-1,9 წმ-ზე პიკო ხტება და ორივე ფეხი ჰაერშია. ეს გამომრჩა. **ახალი ვერსია ატვირთულია** (4 წმ): პიკო ფეხებით ამოდის ორმოდან (1,3-2,3 წმ), ერთი ფეხი ყოველთვის თოვლზეა. კუდი ქუდს ოდნავ მარჯვნივ წევს, სტაფილო 2,7-3,0 წმ-ზე ეცემა, უკვე ფეხზე რომ დგას. |
+| 24 | კარგია (მეორე ცდა) | პირველ ცდაში პიკო ჰაერში ეკიდებოდა. ახალში 96-ვე კადრში ერთი ფეხი ან ხელი მაინც თოვლს ეხება, ქუდს ფეხით ხვდება და ამიტომ იძვრის, სტაფილო პირდაპირ ეცემა. | გადავამოწმე, ვეთანხმები: 1,5-1,9 წმ-ზე პიკო ხტება და ორივე ფეხი ჰაერშია. ეს გამომრჩა. **ახალი ვერსია ატვირთულია** (4 წმ): პიკო ფეხებით ამოდის ორმოდან (1,3-2,3 წმ), ერთი ფეხი ყოველთვის თოვლზეა. კუდი ქუდს ოდნავ მარჯვნივ წევს, სტაფილო 2,7-3,0 წმ-ზე ეცემა, უკვე ფეხზე რომ დგას. |
 | 25 | კარგია | გასი თათს უშვებს, პიკო ბალიშს ხელებით აჩვენებს და თანდათან იღიმის. ბოთლი, სტაფილო, ქუდი და ორმო ადგილზეა. | |
+| 26 | **თავიდან** | გეთანხმები: 1,6-2,1 წამზე (კადრები 38-50) ხელის გარშემო თეთრი რკალი ჩანს. დანარჩენი სწორია. ტექსტი შევცვალე. | |
+| 27 | კარგია | პიკო ხელებს კრავს და იმედით უყურებს, მერე გასი ბრაზდება და კარზე უთითებს. ნივთები ადგილზეა. | |
 
-## კლიპი 24: ახალი ტექსტი
+## კლიპი 26: ახალი ტექსტი
 
-სურათები იგივეა: [start](stills/shot24_1_start.jpg), [end](stills/shot24_2_end.jpg). სიგრძე: **4 წამი**, 12 კრედიტი. შემოწმებისას ყველა კადრში ნახე, რომ პიკოს ერთი ფეხი მაინც თოვლს ეხება.
+სურათები იგივეა: [start](stills/shot26_1_start.jpg), [end](stills/shot26_2_end.jpg). სიგრძე: **3 წამი**, 9 კრედიტი. ყველა ტექსტს დაემატა, რომ მოძრაობის რკალი აკრძალულია.
 
 ```text
-The goose leans to the raccoon and grabs his paw with both wings, then leans back and pulls slowly. The raccoon climbs out of the hole with his own feet: he puts one foot on the right rim of the hole, pushes up, then puts the other foot on the snow, and stands right of the hole, dizzy, snow on his head. At least one foot of the raccoon always touches the snow. He is heavy, he never jumps, never floats and never swings in the air. His tail brushes the black hat and pushes it a little to the right along the ground. Only when he already stands on both feet, he opens his mouth and the carrot falls straight down into the snow in front of him. The empty hole stays. The bottle stays where it is. One goose, one raccoon, one carrot, one hat, one bottle. Real physics: every body and object has weight, gravity pulls straight down, standing feet stay on the ground. A thrown body moves only after it is hit, flies in one straight line and never turns in the air. Nothing floats, doubles, vanishes or changes shape. Count the objects: a falling object is the same one that was held or stood there before, no second copy appears. Each reaction comes right after its cause. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still. No text, motion lines, smoke or dust. Sound effects only, no music, no voices.
+The raccoon opens his eyes and acts out how he was hit: slowly and clearly he swings one arm like a heavy paw, only his real furry arm moves and the air around it stays completely empty and clear, with no white arc, no swoosh, no trail and no blur streak. Then he leans back on one leg as if thrown, the other foot stays firmly on the snow, and he points with the other paw at the cottage door on the right. The goose opens his beak in shock and puts one wing on his chest. Their places do not change. Real physics: every body and object has weight, gravity pulls straight down, standing feet stay on the ground. A thrown body moves only after it is hit, flies in one straight line and never turns in the air. Nothing floats, doubles, vanishes or changes shape. Count the objects: a falling object is the same one that was held or stood there before, no second copy appears. Each reaction comes right after its cause. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still. No text, no motion lines, no white arcs, swooshes or speed trails behind moving arms, paws or bodies, no smoke or dust. Sound effects only, no music, no voices.
 ```
 
 ## საერთო გაკვეთილი ყველა კლიპისთვის
