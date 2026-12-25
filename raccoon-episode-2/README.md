@@ -1,287 +1,1037 @@
 # პიკო და ბრუნო, სერია 2: ინსტრუქცია
 
-საახალწლო სერია „A Soft Spot for Trouble“, დაახლოებით 80 წამი. პიკოს ბრუნოს რბილი ბალიში უნდა. ბრუნოს თითქოს სძინავს, მაგრამ პიკოს ყოველ ჯერზე იგერიებს.
+საახალწლო სერია „A Soft Spot for Trouble“, დაახლოებით 2 წუთი და 55 წამი.
 
-**მდგომარეობა (25 დეკემბერი):** სურათები მზადაა და შემოწმებულია. კლიპები ჯერ არ გაკეთებულა. პირველი ოთხი, 1, 2, 4 და 5, 26 დეკემბერს კეთდება.
+- [სრული სცენარი](SCRIPT.md): ყოველ კადრში ვინ სად არის, როგორ მოხვდა იქ და რატომ რეაგირებს.
+- [დამხმარის სია](HELPER.md): 9 კლიპი, რომლებსაც სხვა აკეთებს.
+- [სურათები](stills): ყველა კლიპს თავისი დასაწყისი და დასასრული აქვს.
 
-![9 მთავარი სცენა](storyboard.jpg)
+**მდგომარეობა (25 დეკემბერი):** სცენარი და ყველა სურათი მზადაა. კლიპები 26 დეკემბრიდან კეთდება.
+
+![64 კადრი](storyboard.jpg)
 
 ## 1. პარამეტრები Flow-ში
 
 - **Video, Frames, Omni 1.2 Flash, 16:9, 720p, x1.** ერთი წამი 3 კრედიტია.
 - ჯერ ჩასვი `start` სურათი, მერე `end`. ჩააკოპირე ტექსტი და დააყენე სიგრძე.
 - სურათები მხოლოდ [stills](stills) საქაღალდიდან აიღე.
-- მზა კლიპს დაარქვი `shotNN.mp4`, მაგალითად `shot01.mp4`.
+- მზა კლიპს დაარქვი `shotNN.mp4`, მაგალითად `shot21.mp4`.
 
-| კლიპი | სიგრძე | კრედიტი | დღე |
-|---|---|---|---|
-| 1. პიკო მაგარ მორზე ვერ იძინებს | 4 წმ | 12 | 26 დეკემბერი |
-| 2. პიკო ფანჯარას ამჩნევს | 4 წმ | 12 | 26 დეკემბერი |
-| 4. ბრუნო „ძილში“ თათს ურტყამს | 4 წმ | 12 | 26 დეკემბერი |
-| 5. პიკო კედელს ეხეთქება, თაროდან ნივთები ცვივა | 4 წმ | 12 | 26 დეკემბერი |
-| 6. ბრუნო ცალ თვალს ახელს და იღიმის | 3 წმ | 9 | 27 დეკემბერი |
-| 7. თოვლის ბაბუა ბალიშთან მიიპარება | 3 წმ | 9 | 27 დეკემბერი |
-| 8. თოვლი დნება | 4 წმ | 12 | 27 დეკემბერი |
-| 9. ბრუნო იჭერს | 3 წმ | 9 | 27 დეკემბერი |
-| 10. პიკო თოვლში ყელამდე ზის | 3 წმ | 9 | 27 დეკემბერი |
-| 11. სასაჩუქრე ყუთი მიიპარება | 3 წმ | 9 | 28 დეკემბერი |
-| 12. ბრუნო „ძილში“ ყუთს ჭყლეტს | 4 წმ | 12 | 28 დეკემბერი |
-| 13. პიკო ოქროსფერი ლენტით არის შეკრული | 3 წმ | 9 | 28 დეკემბერი |
-| 15. პიკო ბალიშს აცლის | 4 წმ | 12 | 28 დეკემბერი |
-| 16. პიკო ბალიშზე წვება | 3 წმ | 9 | 29 დეკემბერი |
-| 18. ბრუნო იღვიძებს და იღიმის | 3 წმ | 9 | 29 დეკემბერი |
-| 19. ბრუნო პიკოს ბალიშად იყენებს | 4 წმ | 12 | 29 დეკემბერი |
-| 20. პანიკიდან სიმშვიდემდე | 4 წმ | 12 | 29 დეკემბერი |
-| **სულ** | **60 წმ** | **180** | |
+## 2. ვინ რას აკეთებს
 
-კადრები 3, 14 და 17 მონტაჟში კეთდება [ოთახის სურათიდან](stills/room.jpg): 3 არის ოთახი, 14 და 17 კი კედლის საათი. სატიტრო წარწერა [ამ ნახატზე](stills/title_art.jpg) დაიწერება. ამათ კრედიტი არ სჭირდება.
+სულ 64 კლიპია, 203 წამი და 609 კრედიტი. ერთ კლიპში ერთი მოქმედებაა. Claude აკეთებს 55 კლიპს (522 კრედიტი, დღეში 50-მდე), დამხმარე კი 21-29 კლიპებს (87 კრედიტი). შემოწმება, ხმა და მონტაჟი Claude-ს ევალება.
 
-## 2. როგორ შევამოწმოთ მზა კლიპი
+| კლიპი | სიგრძე | კრედიტი | ვინ | დღე |
+|---|---|---|---|---|
+| 1. პიკო მაგარ მორზე აკაკუნებს | 3 წმ | 9 | Claude | 26 დეკემბერი |
+| 2. პიკო ჯდება და თავს იფხანს | 3 წმ | 9 | Claude | 26 დეკემბერი |
+| 3. პიკო ფანჯარას ამჩნევს | 3 წმ | 9 | Claude | 26 დეკემბერი |
+| 4. პიკო ბალიშს ხედავს და უხარია | 4 წმ | 12 | Claude | 26 დეკემბერი |
+| 5. პიკო ოთახში შედის | 3 წმ | 9 | Claude | 26 დეკემბერი |
+| 6. ბრუნო „ძილში“ თათს ურტყამს | 3 წმ | 9 | Claude | 27 დეკემბერი |
+| 7. პიკო პირდაპირ მარცხნივ მიფრინავს | 3 წმ | 9 | Claude | 27 დეკემბერი |
+| 8. პიკო კედელს ეჯახება | 3 წმ | 9 | Claude | 27 დეკემბერი |
+| 9. ქვაბი თავზე ეცემა | 3 წმ | 9 | Claude | 27 დეკემბერი |
+| 10. ბრუნო ცალ თვალს ახელს და იღიმის | 3 წმ | 9 | Claude | 27 დეკემბერი |
+| 11. პიკო კარიდან გადის | 3 წმ | 9 | Claude | 28 დეკემბერი |
+| 12. პიკო თოვლის ბაბუად იქცევა | 4 წმ | 12 | Claude | 28 დეკემბერი |
+| 13. თოვლის ბაბუა ბალიშთან მიდის | 3 წმ | 9 | Claude | 28 დეკემბერი |
+| 14. თოვლი დნობას იწყებს | 3 წმ | 9 | Claude | 28 დეკემბერი |
+| 15. თოვლი სულ დნება | 3 წმ | 9 | Claude | 28 დეკემბერი |
+| 16. ბრუნო თვალს ახელს | 3 წმ | 9 | Claude | 29 დეკემბერი |
+| 17. პიკო ყალბად იღიმის | 3 წმ | 9 | Claude | 29 დეკემბერი |
+| 18. ბრუნო პიკოს კარისკენ ისვრის | 3 წმ | 9 | Claude | 29 დეკემბერი |
+| 19. პიკო ღია კარიდან გაფრინდება | 3 წმ | 9 | Claude | 29 დეკემბერი |
+| 20. პიკო თოვლში ვარდება | 3 წმ | 9 | Claude | 29 დეკემბერი |
+| 21. პიკო კამერაში იყურება და ოხრავს | 3 წმ | 9 | **დამხმარე** | როცა შეძლებს |
+| 22. გასი მოდის და ბოთლიდან სვამს | 4 წმ | 12 | **დამხმარე** | როცა შეძლებს |
+| 23. გასი პიკოს ხედავს და ბოთლს აგდებს | 3 წმ | 9 | **დამხმარე** | როცა შეძლებს |
+| 24. გასი პიკოს თოვლიდან იღებს | 3 წმ | 9 | **დამხმარე** | როცა შეძლებს |
+| 25. პიკო უხსნის: ბალიში მინდა | 3 წმ | 9 | **დამხმარე** | როცა შეძლებს |
+| 26. პიკო უხსნის: ბრუნომ გამომაგდო | 3 წმ | 9 | **დამხმარე** | როცა შეძლებს |
+| 27. გასი აღშფოთდა | 3 წმ | 9 | **დამხმარე** | როცა შეძლებს |
+| 28. გასი კართან მიდის | 4 წმ | 12 | **დამხმარე** | როცა შეძლებს |
+| 29. გასი კარს ფეხით აღებს | 3 წმ | 9 | **დამხმარე** | როცა შეძლებს |
+| 30. გასი ბალიშს ითხოვს | 3 წმ | 9 | Claude | 30 დეკემბერი |
+| 31. გასი ბალიშს ექაჩება | 3 წმ | 9 | Claude | 30 დეკემბერი |
+| 32. ბრუნო გასს ისვრის | 3 წმ | 9 | Claude | 30 დეკემბერი |
+| 33. გასი თოვლში სრიალებს | 4 წმ | 12 | Claude | 30 დეკემბერი |
+| 34. გასი ხეს ეჯახება და ითიშება | 3 წმ | 9 | Claude | 30 დეკემბერი |
+| 35. პიკო მეგობარს აღვიძებს | 4 წმ | 12 | Claude | 31 დეკემბერი |
+| 36. პიკო ნებდება | 3 წმ | 9 | Claude | 31 დეკემბერი |
+| 37. პიკო სახლისკენ ტრიალდება | 3 წმ | 9 | Claude | 31 დეკემბერი |
+| 38. პიკო ცარიელ ყუთს პოულობს | 4 წმ | 12 | Claude | 31 დეკემბერი |
+| 39. პიკო ყუთში იმალება | 3 წმ | 9 | Claude | 1 იანვარი |
+| 40. ყუთი ბალიშთან მიდის | 3 წმ | 9 | Claude | 1 იანვარი |
+| 41. ბრუნო თათს ყუთზე დებს | 3 წმ | 9 | Claude | 1 იანვარი |
+| 42. ყუთი იჭყლიტება | 3 წმ | 9 | Claude | 1 იანვარი |
+| 43. ბრუნო პიკოს ლენტით კრავს | 4 წმ | 12 | Claude | 1 იანვარი |
+| 44. ბრუნო პიკოს კარისკენ უბიძგებს | 3 წმ | 9 | Claude | 2 იანვარი |
+| 45. ბრუნო კარს ხურავს | 3 წმ | 9 | Claude | 2 იანვარი |
+| 46. ბაფთა თვალებზე უვარდება | 3 წმ | 9 | Claude | 2 იანვარი |
+| 47. პიკო ლენტს იხსნის და ბუმბულს პოულობს | 4 წმ | 12 | Claude | 2 იანვარი |
+| 48. პიკო ბუმბულით შედის | 3 წმ | 9 | Claude | 2 იანვარი |
+| 49. პიკო ბრუნოს ცხვირს უღიტინებს | 3 წმ | 9 | Claude | 3 იანვარი |
+| 50. ბრუნო აცემინებს | 3 წმ | 9 | Claude | 3 იანვარი |
+| 51. პიკო ნაძვის ხეში იჭედება | 3 წმ | 9 | Claude | 3 იანვარი |
+| 52. პიკო საჩუქარში ძვალს პოულობს | 4 წმ | 12 | Claude | 3 იანვარი |
+| 53. ბრუნო ძვალს იღებს | 3 წმ | 9 | Claude | 3 იანვარი |
+| 54. ბრუნო ძვალს ჭამს | 3 წმ | 9 | Claude | 4 იანვარი |
+| 55. პიკო ბალიშს ექაჩება | 3 წმ | 9 | Claude | 4 იანვარი |
+| 56. ბალიში პიკოს ხელშია | 3 წმ | 9 | Claude | 4 იანვარი |
+| 57. პიკო ბალიშზე ადის | 3 წმ | 9 | Claude | 4 იანვარი |
+| 58. პიკო იძინებს | 3 წმ | 9 | Claude | 4 იანვარი |
+| 59. ბრუნო იღვიძებს | 3 წმ | 9 | Claude | 5 იანვარი |
+| 60. პიკო ბრუნოს ხედავს | 3 წმ | 9 | Claude | 5 იანვარი |
+| 61. ბრუნო დგება და უახლოვდება | 3 წმ | 9 | Claude | 5 იანვარი |
+| 62. ბრუნო პიკოს ბალიშად იყენებს | 3 წმ | 9 | Claude | 5 იანვარი |
+| 63. პანიკიდან სიმშვიდემდე | 4 წმ | 12 | Claude | 5 იანვარი |
+| 64. გასი იღვიძებს და ფოიერვერკს ხედავს | 3 წმ | 9 | Claude | 6 იანვარი |
 
-1. პერსონაჟი უყურებს იმას, რაზეც რეაგირებს. პიკო ყოველთვის ბრუნოს მარცხნივაა.
-2. კლიპი იმავე პოზით და ემოციით იწყება, რითაც წინა დასრულდა.
-3. ჯერ მოქმედებაა, მერე რეაქცია, დაახლოებით 0,1-0,3 წამში.
-4. ბრუნოს თათი თეთრია, პიკოსი ნაცრისფერი. პიკოს კუდზე ხუთი რგოლი და ერთი წითელი ბანდანა აქვს.
-5. ბალიში, ხე და საათი ადგილს არ იცვლის. არაფერი ორმაგდება და თავისით არ ჩნდება.
-6. ასოები (მაგალითად „z“), მოძრაობის ხაზები, ვარსკვლავები და კვამლი არ ჩანს.
-7. კამერა არ მოძრაობს. პირველი და ბოლო კადრი სურათებს ემთხვევა.
+შესავალი, საათის კადრები და დასასრული მონტაჟში კეთდება და კრედიტი არ სჭირდება.
 
-## 3. კლიპები
+## 3. როგორ შევამოწმოთ სურათი და კლიპი
 
-### კლიპი 1: პიკო მაგარ მორზე ვერ იძინებს
+თუ ერთი მაინც არ სრულდება, კლიპი თავიდან კეთდება.
 
-სიგრძე: **4 წამი**. რეაქცია: ჯერ მორს ურტყამს, მერე ჯდება და თავს იფხანს. სახე ბრაზიანია, არსად იღიმის.
+1. **საყრდენი.** ყველა პერსონაჟი რაღაცაზე დგას, ზის ან წევს. ჰაერში მხოლოდ დარტყმის ან ცემინების მერეა.
+2. **ძალა.** ჩანს, რა ამოძრავებს. სხეული ძალის მხარეს იხრება.
+3. **ფრენა.** სწორი ხაზით, დარტყმის მიმართულებით. ჰაერში არ უხვევს და არ ტრიალებს, ბოლოსკენ ბუნებრივად დაბლა იწევს.
+4. **მიმართულება.** ოთახში მარცხნივ გაფრენილი ეზოშიც მარცხნივ მიფრინავს.
+5. **გზა.** ღიობში გადის და კარის ფრთას ან კედელს არ კვეთს. სახლის კარი ყოველთვის შიგნით იღება.
+6. **ლენტი.** დაჭიმულია, თუ ექაჩებიან, და დევს, თუ თავისუფალია. ერთი უწყვეტი ლენტია.
+7. **შეხება და ჩრდილი.** ფეხი, ყუთი და ბალიში იატაკს ეხება და ქვეშ ჩრდილი აქვს.
+8. **რაოდენობა.** არაფერი ორმაგდება, არ ქრება და თავისით არ ჩნდება.
+9. **კვალი.** ორმო, ბოთლი, სტაფილო, ქუდი, ბუმბული, ლენტი და ყუთი ადგილზე რჩება.
+10. **რეაქცია.** ჯერ მოქმედებაა, მერე რეაქცია. პერსონაჟი უყურებს იმას, რაზეც რეაგირებს.
+11. **ნიშნები.** ბრუნოს თათი თეთრია. პიკოს ერთი წითელი ბანდანა აქვს. გასს ოქროსფერი ქუდი და მწვანე შარფი აქვს.
+12. **სისუფთავე.** ასოები, მოძრაობის ხაზები, ვარსკვლავები, კვამლი და ორთქლი არ ჩანს. კამერა არ მოძრაობს.
+13. **ბმა.** პირველი და ბოლო კადრი სურათებს ემთხვევა.
 
-შეამოწმე: მორი ლოგინზე რჩება და არ ორმაგდება. კუდზე ხუთი რგოლია.
+## 4. კლიპები
+
+## პიკოს სახლი
+
+### კლიპი 1: პიკო მაგარ მორზე აკაკუნებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,2 წამი.
+
+შეამოწმე: მორი ერთია და ადგილიდან არ იძვრის.
 
 | start | end |
 |---|---|
 | <img src="stills/shot01_1_start.jpg" width="400"> | <img src="stills/shot01_2_end.jpg" width="400"> |
 
 ```text
-The raccoon lies awake in bed with his head on the hard log. He knocks on the log once with his knuckles, a dull wooden knock. Then he sits up, rubs the back of his sore head with one paw and glares down at the log, fed up. He never smiles. The log stays on the bed. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon lies in bed with his head on the hard log. He turns his face toward the log and knocks on it twice with his knuckles, a dull wooden knock, and raises one eyebrow, annoyed. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 2: პიკო ფანჯარას ამჩნევს
+### კლიპი 2: პიკო ჯდება და თავს იფხანს
 
-სიგრძე: **4 წამი**. რეაქცია: ჯერ დაღლილი მიდის, მერე ფანჯარას ხედავს, მორი უვარდება და მხოლოდ ამის შემდეგ უხარია.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
 
-შეამოწმე: მორი ერთია და მიწაზე ვარდება, არ ქრება. პირიდან ორთქლი არ ამოდის.
+შეამოწმე: მორი ლოგინზე რჩება.
 
 | start | end |
 |---|---|
 | <img src="stills/shot02_1_start.jpg" width="400"> | <img src="stills/shot02_2_end.jpg" width="400"> |
 
 ```text
-The tired raccoon trudges through the snow with a hard log under his arm, rubbing his sore head. He notices the glowing window on the right and stops. His eyes open wide. The log slips from his arm and drops into the snow behind him. He steps to the windowsill, puts his paws on it, looks inside, and a big greedy smile grows on his face. Exactly one log. No breath clouds. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon sits up in bed, rubs the back of his sore head with one paw and glares down at the log, fed up. He never smiles. The log stays on the bed. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 4: ბრუნო „ძილში“ თათს ურტყამს
+## ბრუნოს ფანჯარა
 
-სიგრძე: **4 წამი**. რეაქცია: პიკო ბალიშს ეჭიდება და ექაჩება. 1,5 წამზე თათი ურტყამს. პიკოს სახე დარტყმისთანავე იცვლება და მარცხნივ მიფრინავს.
+### კლიპი 3: პიკო ფანჯარას ამჩნევს
 
-შეამოწმე: ბრუნოს თვალები მთელი კლიპი **დახუჭულია**. თათი თეთრია. პიკო დარტყმამდე არ ფრინდება.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
+
+შეამოწმე: მორი პირდაპირ ქვემოთ ვარდება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot03_1_start.jpg" width="400"> | <img src="stills/shot03_2_end.jpg" width="400"> |
+
+```text
+The tired raccoon trudges two steps to the right through the snow with a hard log under his arm. He notices the glowing window on the right and stops. His eyes open wide and the log slips from his arm and falls straight down right beside him. Exactly one log. No breath clouds. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 4: პიკო ბალიშს ხედავს და უხარია
+
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 2,8 წამი.
+
+შეამოწმე: მორი თოვლში წევს და იქვე რჩება.
 
 | start | end |
 |---|---|
 | <img src="stills/shot04_1_start.jpg" width="400"> | <img src="stills/shot04_2_end.jpg" width="400"> |
 
 ```text
-The raccoon grips the edge of the red cushion with both paws and tugs it twice, straining. The bulldog keeps sleeping with his eyes closed the whole time. Without waking, the bulldog lazily swings his white front paw to the left and swats the raccoon with one soft thump. Right at the hit the raccoon lets go, his eyes go huge, and he flies off to the left, out of the frame. The bulldog never opens his eyes. The cushion stays in place. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The log lands in the snow behind the raccoon and stays there. He steps to the windowsill, puts his paws on it, looks inside, and only then a big greedy smile grows slowly on his face. Exactly one log. No breath clouds. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 5: პიკო კედელს ეხეთქება, თაროდან ნივთები ცვივა
+## პირველი მცდელობა: ბალიშის მოპარვა
 
-სიგრძე: **4 წამი**. რეაქცია: ჯერ ერთი წამით კედელზეა მიკრული, მერე ძირს სრიალებს. თარო ირხევა, ნივთები ცვივა, ბოლოს ქვაბი თავზე ეცემა. გაბრუება მხოლოდ ქვაბის მერეა.
+### კლიპი 5: პიკო ოთახში შედის
 
-შეამოწმე: სამი წიგნი, ერთი ქოთანი, ერთი ყუთი, ერთი ქვაბი. ნივთები ვარდება და არ ჩნდება. ქოთანი არ ტყდება. ვარსკვლავები არ ჩანს.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
+
+შეამოწმე: კარი ღია რჩება. პიკო კარიდან შემოდის და არსაიდან არ ჩნდება.
 
 | start | end |
 |---|---|
 | <img src="stills/shot05_1_start.jpg" width="400"> | <img src="stills/shot05_2_end.jpg" width="400"> |
 
 ```text
-The raccoon is stuck flat against the wall for a moment, then slides down and stands on the floor with his back to the wall. The shelf above him tilts. The three books, the flower pot and the small gift box fall and land on the floor around him, one after another. Last, the saucepan drops upside down onto his head with a metal clang. Only then his face goes dazed and his eyes droop. Real gravity, nothing breaks, nothing hurts him. One saucepan, one pot, one gift box, three books. No stars. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The blue door at the left opens inward. The raccoon comes in through the door and tiptoes on the wooden floor to the right, slow and careful, front paws raised, and stops in front of the Christmas tree, looking at the red cushion with a greedy grin. The bulldog keeps sleeping, eyes closed. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 6: ბრუნო ცალ თვალს ახელს და იღიმის
+### კლიპი 6: ბრუნო „ძილში“ თათს ურტყამს
 
-სიგრძე: **3 წამი**. რეაქცია: ჯერ თვალი იხილება, მერე გუგა მარცხნივ მიდის, ბოლოს ეშმაკურად იღიმის.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
 
-შეამოწმე: მარცხნივ იყურება. ტანი და თათები არ მოძრაობს. დაძინება მონტაჟში ამავე კლიპის უკუღმა ჩვენებით კეთდება.
+შეამოწმე: ბრუნოს თვალები სულ დახუჭულია.
 
 | start | end |
 |---|---|
 | <img src="stills/shot06_1_start.jpg" width="400"> | <img src="stills/shot06_2_end.jpg" width="400"> |
 
 ```text
-The bulldog lies asleep on the cushion. After one second only his eye on the left side of the picture opens and looks hard to the left. Then a slow, sly, very satisfied smile grows on his face. The other eye stays closed. His head, body and paws do not move. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon grips the edge of the red cushion with both paws and tugs it twice, straining. The bulldog keeps sleeping with his eyes closed and lazily swings his white front paw to the left, hitting the cheek of the raccoon with one soft thump. Right at the hit the raccoon lets go of the cushion and his eyes go huge. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 7: თოვლის ბაბუა ბალიშთან მიიპარება
+### კლიპი 7: პიკო პირდაპირ მარცხნივ მიფრინავს
 
-სიგრძე: **3 წამი**. რეაქცია: ნელი, ფრთხილი ნაბიჯები. ბრუნოს სძინავს და არაფერი იცის.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 1,4 წამი.
 
-შეამოწმე: თოვლის ბაბუა ერთია, ფეხები იატაკზეა, კარი ღია რჩება.
+შეამოწმე: ჰაერში არ უხვევს და არ ტრიალებს. ბალიში ადგილზეა.
 
 | start | end |
 |---|---|
 | <img src="stills/shot07_1_start.jpg" width="400"> | <img src="stills/shot07_2_end.jpg" width="400"> |
 
 ```text
-The snowman, a raccoon in a snow disguise, tiptoes from the open door to the right on his small dark feet, slow and careful, and stops right next to the red cushion. He looks at the cushion all the time. The bulldog keeps sleeping. Exactly one snowman. His feet stay on the floor. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+Pushed by the paw, the raccoon flies in one straight horizontal line to the left and out of the frame, like a thrown ball. He does not turn, curve or stop in the air. The bulldog pulls nothing else, keeps his eyes closed and sleeps. The cushion stays in place. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 8: თოვლი დნება
+### კლიპი 8: პიკო კედელს ეჯახება
 
-სიგრძე: **4 წამი**. რეაქცია: პიკო ჯერ ვერაფერს ამჩნევს. თოვლი ზემოდან ქვემოთ ჩამოდის, გუბე ჩნდება, და მხოლოდ ამის შემდეგ შეშინდება.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
 
-შეამოწმე: ქუდი და სტაფილო ადგილზე რჩება. თოვლი დნება და არ ფეთქდება. ბრუნოს სძინავს.
+შეამოწმე: ნივთები პირდაპირ ქვემოთ ვარდება. არაფერი ტყდება.
 
 | start | end |
 |---|---|
 | <img src="stills/shot08_1_start.jpg" width="400"> | <img src="stills/shot08_2_end.jpg" width="400"> |
 
 ```text
-The snowman stands by the warm fire next to the cushion. The snow of his disguise turns wet and slides down in soft clumps, from the head to the feet, and becomes a small puddle on the floor. The raccoon under it is uncovered, with the black top hat on his head and the carrot on his nose. When all the snow is gone, he looks down, notices it, and freezes with wide worried eyes. The hat and the carrot stay in place. The bulldog keeps sleeping. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon is stuck flat against the wall for a moment, then slides straight down and sits on the floor with his back to the wall. The shelf above him tilts from the hit but stays fixed on both brackets. The three books fall straight down to the floor on the left, then the flower pot and the small gift box slide off its lower right end and fall straight down. The saucepan tips over the edge right above his head. Real gravity. No stars. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 9: ბრუნო იჭერს
+### კლიპი 9: ქვაბი თავზე ეცემა
 
-სიგრძე: **3 წამი**. რეაქცია: ბრუნოს თვალი იხილება, 0,3 წამში პიკო შეშდება და ყალბად იღიმის.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
 
-შეამოწმე: ბრუნო **მარცხნივ**, პიკოს უყურებს. პიკოს ღიმილი შიშიანია. ამის შემდეგ შავი წრე და კარის ჯახუნია.
+შეამოწმე: წიგნები, ქოთანი, ყუთი და დახრილი თარო ასე რჩება.
 
 | start | end |
 |---|---|
 | <img src="stills/shot09_1_start.jpg" width="400"> | <img src="stills/shot09_2_end.jpg" width="400"> |
 
 ```text
-The raccoon stands frozen in the puddle. The bulldog opens only his eye on the left side of the picture, looks left straight at the raccoon and scowls. Right after that the raccoon turns his eyes to the bulldog and shows a huge fake nervous smile, his body stiff and still. The bulldog does not lift his head. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The flower pot and the small gift box land on the floor at the right. Last, the saucepan slides off the tilted shelf and drops straight down onto the head of the raccoon with a metal clang. Only then his face goes dazed and his eyes droop. One saucepan. Nothing breaks. No stars. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 10: პიკო თოვლში ყელამდე ზის
+### კლიპი 10: ბრუნო ცალ თვალს ახელს და იღიმის
 
-სიგრძე: **3 წამი**. რეაქცია: უემოციო სახე, ერთი ნელი დახამხამება, მერე მხრები ეშვება. არ იღიმის.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,8 წამი.
 
-შეამოწმე: სტაფილო სტაფილოს ჰგავს, კვამლი და ორთქლი არ ამოდის. მხოლოდ საწყისი სურათი აქვს.
+შეამოწმე: მონტაჟში ბოლოს ისევ ხუჭავს თვალს: იგივე კლიპი უკუღმა.
 
-| start |
-|---|
-| <img src="stills/shot10_1_start.jpg" width="400"> |
+| start | end |
+|---|---|
+| <img src="stills/shot10_1_start.jpg" width="400"> | <img src="stills/shot10_2_end.jpg" width="400"> |
 
 ```text
-The raccoon sits in the deep snow up to his neck with a carrot in his mouth. He looks at the camera with a tired, flat face, blinks once very slowly, and his ears droop. A little snow slides off his head. The carrot stays in his mouth. No breath clouds. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The bulldog lies asleep on the cushion. Only his eye on the left side of the picture opens and looks hard to the left. Then a slow, sly, very satisfied smile grows on his face. The other eye stays closed. His head, body and paws do not move. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 11: სასაჩუქრე ყუთი მიიპარება
+### კლიპი 11: პიკო კარიდან გადის
 
-სიგრძე: **3 წამი**. რეაქცია: ყუთი პატარა ნაბიჯებით მიდის, ბალიშთან ჩერდება. ბრუნოს სძინავს.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
 
-შეამოწმე: ყუთი ერთია, ზომა არ იცვლება. ფეხები და კუდი ყოველთვის ჩანს.
+შეამოწმე: ქვაბი იატაკზე რჩება. პიკო კარიდან გადის და არ ქრება.
 
 | start | end |
 |---|---|
 | <img src="stills/shot11_1_start.jpg" width="400"> | <img src="stills/shot11_2_end.jpg" width="400"> |
 
 ```text
-The green gift box walks on small dark raccoon feet from the door on the left across the floor to the right, with tiny quick careful steps, a ringed tail sticking out behind it, and stops right next to the red cushion. The box keeps its size, ribbon and bow. The bulldog keeps sleeping. Exactly one walking box. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon takes the saucepan off his head and puts it on the floor. He stands up, walks to the door at the left edge, opens it and stops in the doorway, looking back to the right with an angry stubborn face. The books, the pot and the box stay on the floor. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 12: ბრუნო „ძილში“ ყუთს ჭყლეტს
+## მეორე მცდელობა: თოვლის ბაბუა
 
-სიგრძე: **4 წამი**. რეაქცია: თათი ნელა იწევა, თავსახურზე ეცემა, ყუთი იჭყლიტება და მაშინვე შიგნიდან გაოცებული თვალები ჩანს. ბრუნო ბოლოს იღიმის.
+### კლიპი 12: პიკო თოვლის ბაბუად იქცევა
 
-შეამოწმე: ბრუნოს თვალები **დახუჭულია**. თათი თეთრია. ყუთი ჯერ მთელია და მხოლოდ დაჭერის შემდეგ იჭყლიტება.
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 3,0 წამი.
+
+შეამოწმე: თოვლის ბაბუა აღარ დგას, ადგილი ცარიელია. ქუდი ერთია, სტაფილო ერთია.
 
 | start | end |
 |---|---|
 | <img src="stills/shot12_1_start.jpg" width="400"> | <img src="stills/shot12_2_end.jpg" width="400"> |
 
 ```text
-The bulldog sleeps with his eyes closed the whole time. Without waking, he lifts his white front paw, puts it on top of the green gift box and presses down. The box crumples and gets lower. Right at that moment two wide shocked raccoon eyes appear in the gap under the lid. Then the bulldog smiles in his sleep. His eyes never open. Exactly one box. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon looks at the snowman, who is as tall as he is, with a sly smile. He quickly takes the snow of the snowman and packs it onto his own body, puts the black top hat on his head and the carrot on his nose. At the end he is disguised as a snowman and the standing snowman is gone. Exactly one hat and one carrot. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 13: პიკო ოქროსფერი ლენტით არის შეკრული
+### კლიპი 13: თოვლის ბაბუა ბალიშთან მიდის
 
-სიგრძე: **3 წამი**. რეაქცია: ნაწყენი სახე. ჯერ ბაფთა ეშვება, მერე პიკო მას ახედავს და ამოიოხრებს. არ იღიმის.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
 
-შეამოწმე: ხელები შეკრული რჩება. მხოლოდ საწყისი სურათი აქვს.
+შეამოწმე: თოვლის ბაბუა ერთია, ფეხები იატაკზეა.
 
-| start |
-|---|
-| <img src="stills/shot13_1_start.jpg" width="400"> |
+| start | end |
+|---|---|
+| <img src="stills/shot13_1_start.jpg" width="400"> | <img src="stills/shot13_2_end.jpg" width="400"> |
 
 ```text
-The raccoon sits in the snow, tied up in a gold ribbon with a gold bow on his head. He stares at the camera with an offended face. The bow slowly tips forward toward his eyes. He looks up at it, then back at the camera, and sighs with his shoulders. He never smiles. The ribbon stays tied. No breath clouds. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The snowman, a raccoon in a snow disguise, tiptoes from the open door to the right on his small dark feet, slow and careful, and stops right next to the red cushion. He looks at the cushion all the time. The bulldog keeps sleeping. Exactly one snowman. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 15: პიკო ბალიშს აცლის
+### კლიპი 14: თოვლი დნობას იწყებს
 
-სიგრძე: **4 წამი**. რეაქცია: ჯერ დაძაბვა, მერე ერთი მოქნევა, ბრუნო იატაკზე ეშვება და ძილს აგრძელებს. პიკო მხოლოდ ბოლოს ხარობს.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
 
-შეამოწმე: ბრუნოს თვალები დახუჭულია. ბალიში ერთია და ზომა არ იცვლება.
+შეამოწმე: ქუდი და სტაფილო ადგილზეა. იატაკზე პირველი წვეთებია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot14_1_start.jpg" width="400"> | <img src="stills/shot14_2_end.jpg" width="400"> |
+
+```text
+The snowman stands by the warm fire next to the cushion. The snow on his head turns wet and slides down in soft clumps, uncovering the face of the raccoon. He enjoys the warmth with closed happy eyes and does not notice. The hat and the carrot stay in place. The bulldog keeps sleeping. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 15: თოვლი სულ დნება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: გუბე იატაკზე რჩება.
 
 | start | end |
 |---|---|
 | <img src="stills/shot15_1_start.jpg" width="400"> | <img src="stills/shot15_2_end.jpg" width="400"> |
 
 ```text
-The raccoon grips the edge of the red cushion with both paws, leans back and pulls hard once. The cushion slides out from under the sleeping bulldog to the left. The bulldog drops flat onto the wooden floor with a soft thud and keeps sleeping, eyes closed. The raccoon stands the cushion upright, hugs it, and only then grins proudly. Exactly one cushion. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The rest of the snow slides down from the body of the raccoon to his feet and becomes a small puddle on the floor. When all the snow is gone he opens his eyes, notices it and freezes with wide worried eyes. The hat and the carrot stay in place. The bulldog keeps sleeping. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 16: პიკო ბალიშზე წვება
+### კლიპი 16: ბრუნო თვალს ახელს
 
-სიგრძე: **3 წამი**. რეაქცია: ბალიშს აგდებს, ზედ წვება, ბოლოს თვალებს ხუჭავს და ნეტარად იღიმის.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 1,8 წამი.
 
-შეამოწმე: ბრუნო არ იძვრის და სძინავს.
+შეამოწმე: თავს არ სწევს.
 
 | start | end |
 |---|---|
 | <img src="stills/shot16_1_start.jpg" width="400"> | <img src="stills/shot16_2_end.jpg" width="400"> |
 
 ```text
-The raccoon lays the red cushion flat on the floor, climbs onto it and curls up on his side. He sinks into the softness, closes his eyes and smiles with bliss. The bulldog sleeps on the floor at the right and does not move. Exactly one cushion. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+Only the eye of the bulldog on the left side of the picture opens and looks left straight at the raccoon. The bulldog scowls and does not lift his head. The raccoon stands frozen, he does not move at all. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 18: ბრუნო იღვიძებს და იღიმის
+### კლიპი 17: პიკო ყალბად იღიმის
 
-სიგრძე: **3 წამი**. რეაქცია: ბრუნო თვალებს ახელს და მარცხნივ იყურება. 0,3 წამის შემდეგ პიკო თვალებს ახელს, მას ხედავს და ღიმილი უქრება.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 1,8 წამი.
 
-შეამოწმე: ორივე ერთმანეთს უყურებს. ბრუნოს ღიმილი ნელია, კბილებს არ აღრენს.
+შეამოწმე: ტანი გაშეშებულია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot17_1_start.jpg" width="400"> | <img src="stills/shot17_2_end.jpg" width="400"> |
+
+```text
+The raccoon turns only his eyes to the bulldog and shows a huge fake nervous smile. His body stays stiff and still. The bulldog keeps staring at him with one open eye. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 18: ბრუნო პიკოს კარისკენ ისვრის
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 1,6 წამი.
+
+შეამოწმე: მიმართულება მარცხნივ, კარისკენ. გუბე იატაკზეა.
 
 | start | end |
 |---|---|
 | <img src="stills/shot18_1_start.jpg" width="400"> | <img src="stills/shot18_2_end.jpg" width="400"> |
 
 ```text
-Both sleep. The bulldog opens his eyes, lifts his head a little, looks left at the raccoon and slowly smiles a sly smile. Right after that the raccoon opens his eyes, raises his head, turns it to the right and sees the bulldog. His smile disappears and his eyes go wide. They look at each other. Their bodies stay in place. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The bulldog swings his white front paw to the left and hits the raccoon with one thump, then closes his eye again and smiles. Right at the hit the raccoon flies in one straight horizontal line to the left, the carrot in his open mouth, the hat flying off his head on the same line. He does not turn or curve in the air. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 19: ბრუნო პიკოს ბალიშად იყენებს
+### კლიპი 19: პიკო ღია კარიდან გაფრინდება
 
-სიგრძე: **4 წამი**. რეაქცია: ბრუნო ნელა იწევა, თათსა და ნიკაპს პიკოს ადებს და იძინებს. პიკო იჭყლიტება და თვალებს აჭყეტს.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 1,4 წამი.
 
-შეამოწმე: პიკო არ ქრება ძაღლის ქვეშ. ბრუნოს მოძრაობა მძიმე და ნელია.
+შეამოწმე: კარი ღიაა და არ ტყდება. ოთახში პიკო აღარ ჩანს.
 
 | start | end |
 |---|---|
 | <img src="stills/shot19_1_start.jpg" width="400"> | <img src="stills/shot19_2_end.jpg" width="400"> |
 
 ```text
-The bulldog gets up slowly, steps to the cushion and flops his heavy front half down onto it. He puts one white paw and his big chin on the back of the raccoon, closes his eyes and smiles. The raccoon is pressed flat into the soft cushion, his cheeks squeezed and his eyes huge. He stays visible the whole time. Nobody is hurt. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon flies in one straight line to the left and out through the open door into the snowy night, the black hat right behind him. He does not turn in the air. Then the room is quiet. The bulldog pulls his paw back and keeps sleeping with a small smile. The door is not broken. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
-### კლიპი 20: პანიკიდან სიმშვიდემდე
+## ეზო
 
-სიგრძე: **4 წამი**. რეაქცია: ჯერ პანიკა, თვალები მარჯვნივ და მარცხნივ. მერე სითბოს გრძნობს, მხრები ეშვება, თვალებს ხუჭავს და თბილად იღიმის.
+### კლიპი 20: პიკო თოვლში ვარდება
 
-შეამოწმე: ცვლილება ნელია. ბრუნოს ტანი მხოლოდ სუნთქვით ირხევა.
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: რჩება: ორმო, კვალი კარისკენ, ქუდი თოვლში.
 
 | start | end |
 |---|---|
 | <img src="stills/shot20_1_start.jpg" width="400"> | <img src="stills/shot20_2_end.jpg" width="400"> |
 
 ```text
-The raccoon lies squashed under the sleeping bulldog's chin. For one second he panics, his eyes dart left and right. Then he feels how warm and soft it is. His face relaxes, his eyes slowly close and a warm content smile grows. He snuggles his cheek into the cushion. The bulldog sleeps and breathes slowly. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon flies out of the open door in one straight line to the left, sinks lower in a natural falling path and lands in the deep snow in the middle of the yard, stuck up to his neck, the carrot in his mouth. The hat falls into the snow behind him. The door swings shut from inside. A straight furrow points from the hole back to the door. No turn in the air, no snow clouds. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 21: პიკო კამერაში იყურება და ოხრავს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: სტაფილო პირში რჩება. ორთქლი არ ჩანს.
+
+| start | end |
+|---|---|
+| <img src="stills/shot21_1_start.jpg" width="400"> | <img src="stills/shot21_2_end.jpg" width="400"> |
+
+```text
+Close-up. The raccoon is stuck in the snow up to his neck and looks at the camera with a tired flat face. Then his ears slowly droop, he closes his eyes and sighs. The snow on his head slides a little forward. The carrot stays in his mouth. No breath clouds. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## პიკოს მეგობარი გასი
+
+### კლიპი 22: გასი მოდის და ბოთლიდან სვამს
+
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 3,2 წამი.
+
+შეამოწმე: ბოთლზე წარწერა არ არის. დაკლაკნილი ნაფეხურები რჩება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot22_1_start.jpg" width="400"> | <img src="stills/shot22_2_end.jpg" width="400"> |
+
+```text
+A white goose with a gold party hat and a green scarf comes in from the left edge behind the tree. He staggers to the right with wobbly crooked steps, stops next to the tree, sways, tips up a plain green bottle and drinks. He has not noticed the raccoon. The raccoon in the hole only moves his eyes to look at him. One goose, one bottle. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 23: გასი პიკოს ხედავს და ბოთლს აგდებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,2 წამი.
+
+შეამოწმე: ბოთლი თოვლში ეცემა, არ ტყდება და ბოლომდე იქ რჩება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot23_1_start.jpg" width="400"> | <img src="stills/shot23_2_end.jpg" width="400"> |
+
+```text
+The goose lowers the bottle, sees the raccoon in the snow and freezes. His eyes go huge, his beak opens. The bottle slips out of his wing, falls straight down into the snow at his feet and stays there, not broken. Then he throws both wings up in shock. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 24: გასი პიკოს თოვლიდან იღებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
+
+შეამოწმე: ორმო ცარიელი რჩება. სტაფილო თოვლში წევს.
+
+| start | end |
+|---|---|
+| <img src="stills/shot24_1_start.jpg" width="400"> | <img src="stills/shot24_2_end.jpg" width="400"> |
+
+```text
+The goose hurries to the raccoon, grabs his paw with both wings, leans back and pulls him out of the snow. The raccoon comes out and stands on the snow right of the hole, dizzy, snow on his head. The carrot falls out of his mouth into the snow. The empty hole stays. The bottle stays where it is. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 25: პიკო უხსნის: ბალიში მინდა
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: ორივე თავის ადგილზე რჩება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot25_1_start.jpg" width="400"> | <img src="stills/shot25_2_end.jpg" width="400"> |
+
+```text
+They let go of each other. The goose tilts his head as if asking what happened. The raccoon answers with a gesture: he puts his two paws together, lays his cheek on them like on a soft pillow, closes his eyes and smiles dreamily. The goose watches him. Their feet stay on the same spots. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 26: პიკო უხსნის: ბრუნომ გამომაგდო
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
+
+შეამოწმე: პიკო კარზე, ანუ მარჯვნივ უთითებს.
+
+| start | end |
+|---|---|
+| <img src="stills/shot26_1_start.jpg" width="400"> | <img src="stills/shot26_2_end.jpg" width="400"> |
+
+```text
+The raccoon opens his eyes and acts out how he was hit: he swings one arm wide like a heavy paw, leans back on one leg as if thrown, and points with the other paw at the cottage door on the right. The goose opens his beak in shock and puts one wing on his chest. Their places do not change. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 27: გასი აღშფოთდა
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,2 წამი.
+
+შეამოწმე: ორმო, ბოთლი, სტაფილო და ქუდი ადგილზეა.
+
+| start | end |
+|---|---|
+| <img src="stills/shot27_1_start.jpg" width="400"> | <img src="stills/shot27_2_end.jpg" width="400"> |
+
+```text
+The raccoon stands still again and presses his paws together, looking at the goose with big hopeful eyes. The goose gets outraged: he puffs out his chest, frowns, and points firmly with one wing at the cottage door on the right. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 28: გასი კართან მიდის
+
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 2,8 წამი.
+
+შეამოწმე: პიკო ორმოს მარჯვნივ რჩება. გასის ნაფეხურები კართან მიდის.
+
+| start | end |
+|---|---|
+| <img src="stills/shot28_1_start.jpg" width="400"> | <img src="stills/shot28_2_end.jpg" width="400"> |
+
+```text
+The goose marches angrily to the right, walks past the raccoon to the closed cottage door, stops in front of it and lifts one orange foot, ready to kick. The raccoon stays on his spot, turns around to follow him and raises both arms, cheering. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 29: გასი კარს ფეხით აღებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 1,8 წამი.
+
+შეამოწმე: კარი მთელია, უბრალოდ ღიაა. თოვლზე თბილი სინათლე ეცემა.
+
+| start | end |
+|---|---|
+| <img src="stills/shot29_1_start.jpg" width="400"> | <img src="stills/shot29_2_end.jpg" width="400"> |
+
+```text
+The goose kicks the door once with his foot. The door swings wide open inward, into the house, with a bang and warm golden light falls onto the snow. The door is whole, not broken. The goose stands proudly with his foot stretched out. The raccoon keeps cheering. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## გასი ბრუნოსთან
+
+### კლიპი 30: გასი ბალიშს ითხოვს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: გასის ქუდი და შარფი ადგილზეა. იატაკი უკვე გამშრალია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot30_1_start.jpg" width="400"> | <img src="stills/shot30_2_end.jpg" width="400"> |
+
+```text
+The goose marches in from the left edge, stops left of the red cushion, puffs out his chest and points at the cushion with one wing, demanding it with an angry face. The bulldog keeps sleeping with closed eyes and does not react. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 31: გასი ბალიშს ექაჩება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,0 წამი.
+
+შეამოწმე: ბრუნოს თვალები დახუჭულია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot31_1_start.jpg" width="400"> | <img src="stills/shot31_2_end.jpg" width="400"> |
+
+```text
+The goose grabs the left edge of the red cushion with both wings, leans back with his feet braced on the floor and pulls hard, straining. The edge of the cushion stretches a little. The bulldog keeps sleeping with closed eyes. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 32: ბრუნო გასს ისვრის
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 1,6 წამი.
+
+შეამოწმე: ტანი გაჭიმულია, თავი წინ. არ უხვევს და არ ტრიალებს. რამდენიმე ბუმბული სცვივა.
+
+| start | end |
+|---|---|
+| <img src="stills/shot32_1_start.jpg" width="400"> | <img src="stills/shot32_2_end.jpg" width="400"> |
+
+```text
+The bulldog, still asleep with closed eyes, swings his white front paw to the left and hits the goose with one thump, then smiles. Right at the hit the goose lets go and flies in one straight horizontal line to the left, head first, body stretched out, feet trailing behind, and leaves the frame. He does not turn, curve or tumble. A few white feathers follow him. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 33: გასი თოვლში სრიალებს
+
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 2,8 წამი.
+
+შეამოწმე: თოვლში სწორი კვალი და ბუმბულები რჩება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot33_1_start.jpg" width="400"> | <img src="stills/shot33_2_end.jpg" width="400"> |
+
+```text
+The goose flies out of the open door in one straight line to the left, over the ducking raccoon, sinks lower in a natural falling path, lands on his belly in the snow behind the hole and keeps sliding left toward the fir tree, head first. A straight track stays in the snow behind him, with a few feathers. The door swings shut from inside. The raccoon turns to look after him, shocked. No turn in the air, no snow clouds. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 34: გასი ხეს ეჯახება და ითიშება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
+
+შეამოწმე: ტოტი თოვლის გარეშე რჩება. კვალი ხემდე მიდის. გასი აქ ფინალამდეა.
+
+| start | end |
+|---|---|
+| <img src="stills/shot34_1_start.jpg" width="400"> | <img src="stills/shot34_2_end.jpg" width="400"> |
+
+```text
+The goose slides to the left into the trunk of the fir tree with one soft thump and ends up sitting against the trunk, facing right, knocked out, eyes closed, tongue out. Snow falls straight down from the lowest branch onto his head and lap, the branch is bare now. The raccoon puts both paws on his cheeks, shocked. The track stays. No stars, no birds. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## პიკო მეგობარს აღვიძებს
+
+### კლიპი 35: პიკო მეგობარს აღვიძებს
+
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 2,8 წამი.
+
+შეამოწმე: პიკოს ნაფეხურები ხემდე მიდის.
+
+| start | end |
+|---|---|
+| <img src="stills/shot35_1_start.jpg" width="400"> | <img src="stills/shot35_2_end.jpg" width="400"> |
+
+```text
+The raccoon runs to the left to the goose, kneels next to him and shakes him by the shoulders with both paws, worried, mouth open. The goose stays knocked out, his eyes stay closed, only his body moves with the shaking. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 36: პიკო ნებდება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,0 წამი.
+
+შეამოწმე: გასი ხესთან რჩება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot36_1_start.jpg" width="400"> | <img src="stills/shot36_2_end.jpg" width="400"> |
+
+```text
+The raccoon stops shaking the goose, lets go, stands up and drops his arms and shoulders. He looks down at the goose, giving up. The goose does not wake up. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 37: პიკო სახლისკენ ტრიალდება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,0 წამი.
+
+შეამოწმე: ადგილიდან არ მიდის.
+
+| start | end |
+|---|---|
+| <img src="stills/shot37_1_start.jpg" width="400"> | <img src="stills/shot37_2_end.jpg" width="400"> |
+
+```text
+The raccoon turns around on the spot to the right toward the cottage, his back to the goose now. He narrows his eyes at the door and a small stubborn sly smile grows. The goose stays knocked out by the tree. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## მესამე მცდელობა: სასაჩუქრე ყუთი
+
+### კლიპი 38: პიკო ცარიელ ყუთს პოულობს
+
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 2,8 წამი.
+
+შეამოწმე: ყუთი მარჯვენა კიდიდან შემოაქვს, თავისით არ ჩნდება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot38_1_start.jpg" width="400"> | <img src="stills/shot38_2_end.jpg" width="400"> |
+
+```text
+The raccoon walks to the right to the cottage, pulls a big green gift box with a gold ribbon into the picture from the right edge, takes off the lid, leans it on the box and looks inside. The box is empty and he grins slyly. The goose stays knocked out by the tree. Exactly one box. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 39: პიკო ყუთში იმალება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: მხოლოდ ფეხები და კუდი ჩანს.
+
+| start | end |
+|---|---|
+| <img src="stills/shot39_1_start.jpg" width="400"> | <img src="stills/shot39_2_end.jpg" width="400"> |
+
+```text
+The raccoon lifts the green box, turns it over and puts it over himself with the lid on top. Now only his two small dark feet and the ringed tail are visible. The box takes a few tiny steps to the right to the closed door. Exactly one box. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 40: ყუთი ბალიშთან მიდის
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
+
+შეამოწმე: ყუთი ერთია, ზომა არ იცვლება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot40_1_start.jpg" width="400"> | <img src="stills/shot40_2_end.jpg" width="400"> |
+
+```text
+The green gift box walks on small dark raccoon feet from the door on the left across the floor to the right, with tiny quick careful steps, a ringed tail sticking out behind it, and stops right next to the red cushion. The box keeps its size, ribbon and bow. The bulldog keeps sleeping. Exactly one walking box. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 41: ბრუნო თათს ყუთზე დებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,0 წამი.
+
+შეამოწმე: ყუთი ჯერ მთელია. თათი თეთრია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot41_1_start.jpg" width="400"> | <img src="stills/shot41_2_end.jpg" width="400"> |
+
+```text
+The bulldog sleeps with his eyes closed. Without waking, he slowly lifts his white front paw and lays it on top of the green gift box. The box stands still and is not crumpled yet. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 42: ყუთი იჭყლიტება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,2 წამი.
+
+შეამოწმე: ბრუნოს თვალები დახუჭულია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot42_1_start.jpg" width="400"> | <img src="stills/shot42_2_end.jpg" width="400"> |
+
+```text
+The bulldog, still asleep, presses his paw down. The box crumples and gets lower. Right at that moment two wide shocked raccoon eyes appear in the gap under the lid. Then the bulldog smiles in his sleep. His eyes never open. Exactly one box. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 43: ბრუნო პიკოს ლენტით კრავს
+
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 2,8 წამი.
+
+შეამოწმე: დაჭყლეტილი ყუთი გვერდზე წევს. თავზე ოქროსფერი ბაფთა აქვს.
+
+| start | end |
+|---|---|
+| <img src="stills/shot43_1_start.jpg" width="400"> | <img src="stills/shot43_2_end.jpg" width="400"> |
+
+```text
+The squashed box falls to the side and the raccoon is uncovered, sitting on the floor. The sleeping bulldog lazily pulls the gold ribbon with his white paw and it wraps tightly around the arms and chest of the raccoon, the gold bow lands on his head. The raccoon stares with shocked wide eyes. The bulldog never opens his eyes. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 44: ბრუნო პიკოს კარისკენ უბიძგებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
+
+შეამოწმე: ყუთი სულ იატაკზე სრიალებს. პიკო ჰაერში არ ეკიდება. კარი შიგნითაა გაღებული და გზა თავისუფალია. ბალიში ცარიელია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot44_1_start.jpg" width="400"> | <img src="stills/shot44_2_end.jpg" width="400"> |
+
+```text
+The bulldog, sleepwalking with closed eyes and a calm smile, leans forward and walks slowly to the left on all four paws, pushing the back of the tied up raccoon with his forehead. The raccoon sits on the flat squashed green box, and the box slides slowly along the wooden floor to the left like a sled, always flat on the floor, until it reaches the open doorway at the far left. The forehead never leaves the back of the raccoon. Nothing lifts off the floor. The door does not move. One box, one raccoon, one bulldog. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## ისევ ეზოში
+
+### კლიპი 45: ბრუნო კარს ხურავს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: დაჭყლეტილი ყუთი პიკოს ქვეშაა, თოვლზე. კარი დახურულია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot45_1_start.jpg" width="400"> | <img src="stills/shot45_2_end.jpg" width="400"> |
+
+```text
+The bulldog in the doorway, still asleep with closed eyes, steps back into the house and the door swings shut from inside. The tied up raccoon keeps sitting on the flat squashed green box in the snow, turns his face to the camera and looks offended and angry. The goose stays knocked out by the tree. Exactly one box. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 46: ბაფთა თვალებზე უვარდება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,2 წამი.
+
+შეამოწმე: ხელები შეკრული რჩება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot46_1_start.jpg" width="400"> | <img src="stills/shot46_2_end.jpg" width="400"> |
+
+```text
+Close-up. The raccoon, tied up in a gold ribbon, stares at the camera with an offended face. The big gold bow on his head slowly slips forward onto his forehead. He rolls his eyes up to look at it, puffs his cheeks and his ears droop. He never smiles. The ribbon stays tied. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 47: პიკო ლენტს იხსნის და ბუმბულს პოულობს
+
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 3,0 წამი.
+
+შეამოწმე: ლენტი და ბაფთა დაჭყლეტილ ყუთზე რჩება. ბუმბული გასის გასროლისგან არის.
+
+| start | end |
+|---|---|
+| <img src="stills/shot47_1_start.jpg" width="400"> | <img src="stills/shot47_2_end.jpg" width="400"> |
+
+```text
+The raccoon wriggles left and right and the gold ribbon with the bow slides down off him onto the flat squashed box. He stands up, steps off the box and stands behind it, picks one long white feather up from the snow, holds it up and looks at it with a sly smile. The ribbon and the flat box stay on the same spot. The goose stays knocked out by the tree. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## მეოთხე მცდელობა: ბუმბული
+
+### კლიპი 48: პიკო ბუმბულით შედის
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: კარი იღება და პიკო კარიდან შემოდის.
+
+| start | end |
+|---|---|
+| <img src="stills/shot48_1_start.jpg" width="400"> | <img src="stills/shot48_2_end.jpg" width="400"> |
+
+```text
+The blue door at the left opens inward. The raccoon comes in through the door and tiptoes on the wooden floor to the right, holding up one long white feather, and stops in front of the Christmas tree with a sly grin. The bulldog keeps sleeping on the cushion. One feather. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 49: პიკო ბრუნოს ცხვირს უღიტინებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: ბუმბული ერთია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot49_1_start.jpg" width="400"> | <img src="stills/shot49_2_end.jpg" width="400"> |
+
+```text
+The raccoon tickles the nose of the sleeping bulldog with the white feather, moving it gently, grinning. The nose of the bulldog twitches. His head goes up and he takes a deep breath in, about to sneeze, eyes still closed. The raccoon stops and looks worried. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 50: ბრუნო აცემინებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 1,6 წამი.
+
+შეამოწმე: ჰაერში არ უხვევს. ბუმბული იატაკისკენ ვარდება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot50_1_start.jpg" width="400"> | <img src="stills/shot50_2_end.jpg" width="400"> |
+
+```text
+The bulldog sneezes once, very hard, to the left. The blast throws the raccoon in one straight line to the left toward the Christmas tree. He does not turn or curve in the air. The feather flies behind him. No spray, no smoke. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## ნაძვის ხე და ძვალი
+
+### კლიპი 51: პიკო ნაძვის ხეში იჭედება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: ვარსკვლავი პირდაპირ ქვემოთ ვარდება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot51_1_start.jpg" width="400"> | <img src="stills/shot51_2_end.jpg" width="400"> |
+
+```text
+The raccoon is stuck in the Christmas tree, his head and the end of his tail stick out between the branches. The tree shakes a little. The gold star tips forward at the very top of the tree and drops straight down onto his head. His face changes from dazed to very annoyed. One star. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 52: პიკო საჩუქარში ძვალს პოულობს
+
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 2,8 წამი.
+
+შეამოწმე: ყუთი გახსნილი რჩება, ბეწვზე ნემსებია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot52_1_start.jpg" width="400"> | <img src="stills/shot52_2_end.jpg" width="400"> |
+
+```text
+The raccoon climbs out of the tree and stands in front of it, puts the gold star back on top, opens the green present at the right and takes out a big white bone with a small red bow. He holds it up and smiles, a new idea. The lid lies beside the present. One bone. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 53: ბრუნო ძვალს იღებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: ბრუნოს თვალები დახუჭულია. ძვალი ერთია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot53_1_start.jpg" width="400"> | <img src="stills/shot53_2_end.jpg" width="400"> |
+
+```text
+The raccoon holds the big white bone in front of the nose of the sleeping bulldog, grinning. The bulldog sniffs, opens his mouth and takes the bone out of his paws without opening his eyes and without getting up. The raccoon stares at his empty paws, shocked. One bone. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 54: ბრუნო ძვალს ჭამს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: ბალიშზე მხოლოდ პატარა წითელი ბაფთა რჩება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot54_1_start.jpg" width="400"> | <img src="stills/shot54_2_end.jpg" width="400"> |
+
+```text
+The bulldog chews the bone with closed eyes and swallows it. The bone is gone, only the small red bow stays on the cushion. He smiles, very satisfied, and keeps sleeping. The raccoon puts his hands on his hips and gets angry. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## ბალიში პიკოსია
+
+### კლიპი 55: პიკო ბალიშს ექაჩება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,2 წამი.
+
+შეამოწმე: ბრუნოს თვალები დახუჭულია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot55_1_start.jpg" width="400"> | <img src="stills/shot55_2_end.jpg" width="400"> |
+
+```text
+The raccoon grabs the edge of the red cushion with both paws, leans back and pulls hard, straining. The cushion starts to slide out to the left and the sleeping bulldog slowly slips off it to the right. His eyes stay closed. One cushion. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 56: ბალიში პიკოს ხელშია
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: ბალიში ერთია და ზომა არ იცვლება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot56_1_start.jpg" width="400"> | <img src="stills/shot56_2_end.jpg" width="400"> |
+
+```text
+The cushion slides completely out from under the bulldog. The bulldog drops flat onto the wooden floor with a soft thud and keeps sleeping, eyes closed. The raccoon stands the cushion upright, hugs it, and only then grins proudly. Exactly one cushion. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 57: პიკო ბალიშზე ადის
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,2 წამი.
+
+შეამოწმე: ბრუნო არ იძვრის.
+
+| start | end |
+|---|---|
+| <img src="stills/shot57_1_start.jpg" width="400"> | <img src="stills/shot57_2_end.jpg" width="400"> |
+
+```text
+The raccoon lays the red cushion flat on the floor and climbs onto it on all fours, happy and careful. The bulldog sleeps on the floor at the right and does not move. Exactly one cushion. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 58: პიკო იძინებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
+
+შეამოწმე: ბალიში ოდნავ იზნიქება.
+
+| start | end |
+|---|---|
+| <img src="stills/shot58_1_start.jpg" width="400"> | <img src="stills/shot58_2_end.jpg" width="400"> |
+
+```text
+The raccoon curls up on his side on the cushion, sinks into the softness, closes his eyes and smiles with bliss. The bulldog sleeps on the floor at the right and does not move. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## ბრუნოს პასუხი
+
+### კლიპი 59: ბრუნო იღვიძებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: კბილებს არ აღრენს.
+
+| start | end |
+|---|---|
+| <img src="stills/shot59_1_start.jpg" width="400"> | <img src="stills/shot59_2_end.jpg" width="400"> |
+
+```text
+Both sleep. The bulldog opens his eyes, lifts his head a little, looks left at the raccoon and slowly smiles a sly smile. The raccoon keeps sleeping and does not move. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 60: პიკო ბრუნოს ხედავს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,0 წამი.
+
+შეამოწმე: ერთმანეთს უყურებენ.
+
+| start | end |
+|---|---|
+| <img src="stills/shot60_1_start.jpg" width="400"> | <img src="stills/shot60_2_end.jpg" width="400"> |
+
+```text
+The raccoon opens his eyes, raises his head, turns it to the right and sees the bulldog. His smile disappears and his eyes go wide. The bulldog keeps looking at him and smiling. Their bodies stay in place. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 61: ბრუნო დგება და უახლოვდება
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: ბრუნო ერთია, ფეხები იატაკზეა.
+
+| start | end |
+|---|---|
+| <img src="stills/shot61_1_start.jpg" width="400"> | <img src="stills/shot61_2_end.jpg" width="400"> |
+
+```text
+The bulldog gets up slowly and heavily and takes two steps to the left to the cushion, looking at the raccoon with a sly smile. The raccoon shrinks down on the cushion with wide eyes. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 62: ბრუნო პიკოს ბალიშად იყენებს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,4 წამი.
+
+შეამოწმე: პიკო სულ ჩანს, არაფერი სტკივა.
+
+| start | end |
+|---|---|
+| <img src="stills/shot62_1_start.jpg" width="400"> | <img src="stills/shot62_2_end.jpg" width="400"> |
+
+```text
+The bulldog flops his heavy front half down onto the cushion, puts one white paw and his big chin on the back of the raccoon, closes his eyes and smiles. The raccoon is pressed softly into the cushion, his eyes huge. He stays visible the whole time. Nobody is hurt. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## ფინალი
+
+### კლიპი 63: პანიკიდან სიმშვიდემდე
+
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 3,8 წამი.
+
+შეამოწმე: ცვლილება ნელია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot63_1_start.jpg" width="400"> | <img src="stills/shot63_2_end.jpg" width="400"> |
+
+```text
+The raccoon lies squashed under the chin of the sleeping bulldog. For one second he panics, his eyes dart left and right. Then he feels how warm and soft it is. His face relaxes, his eyes slowly close and a warm content smile grows. The bulldog sleeps and breathes slowly. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 64: გასი იღვიძებს და ფოიერვერკს ხედავს
+
+სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,8 წამი.
+
+შეამოწმე: ბოთლი, კვალი, ორმო, ლენტი, ყუთი და ქუდი თოვლშია.
+
+| start | end |
+|---|---|
+| <img src="stills/shot64_1_start.jpg" width="400"> | <img src="stills/shot64_2_end.jpg" width="400"> |
+
+```text
+Three soft fireworks bloom one after another in the sky above the far village, gold, red and green, and color the snow. The goose at the foot of the tree wakes up, opens his eyes, looks up at the sky, smiles widely and raises one wing. Nothing else in the yard moves. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No letters, symbols or motion lines. No smoke or dust. Sound effects only, no music, no voices.
 ```
