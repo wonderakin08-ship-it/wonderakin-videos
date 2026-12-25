@@ -20,7 +20,7 @@
 
 ## 2. ვინ რას აკეთებს
 
-სულ 64 კლიპია, 205 წამი და 615 კრედიტი. ერთ კლიპში ერთი მოქმედებაა. დამხმარე იწყებს 21-ე კლიპიდან და აკეთებს იმდენს, რამდენსაც შეძლებს. დარჩენილს მონტაჟის Claude აკეთებს: პირველი კლიპიდან იწყებს და დღეში 50-მდე კრედიტს ხარჯავს. ვინ რომელს აკეთებს, STATUS.md-ში წერია, შემოწმების პასუხები კი [REVIEW.md](REVIEW.md)-ში. შემოწმება, ხმა და მონტაჟი მონტაჟის Claude-ს ევალება.
+სულ 64 კლიპია, 206 წამი და 618 კრედიტი. ერთ კლიპში ერთი მოქმედებაა. დამხმარე იწყებს 21-ე კლიპიდან და აკეთებს იმდენს, რამდენსაც შეძლებს. დარჩენილს მონტაჟის Claude აკეთებს: პირველი კლიპიდან იწყებს და დღეში 50-მდე კრედიტს ხარჯავს. ვინ რომელს აკეთებს, STATUS.md-ში წერია, შემოწმების პასუხები კი [REVIEW.md](REVIEW.md)-ში. შემოწმება, ხმა და მონტაჟი მონტაჟის Claude-ს ევალება.
 
 | კლიპი | სიგრძე | კრედიტი |
 |---|---|---|
@@ -47,7 +47,7 @@
 | 21. პიკო კამერაში იყურება და ოხრავს | 3 წმ | 9 |
 | 22. გასი მოდის და ბოთლიდან სვამს | 4 წმ | 12 |
 | 23. გასი პიკოს ხედავს და ბოთლს აგდებს | 3 წმ | 9 |
-| 24. გასი პიკოს თოვლიდან იღებს | 3 წმ | 9 |
+| 24. გასი პიკოს თოვლიდან იღებს | 4 წმ | 12 |
 | 25. პიკო უხსნის: ბალიში მინდა | 3 წმ | 9 |
 | 26. პიკო უხსნის: ბრუნომ გამომაგდო | 3 წმ | 9 |
 | 27. გასი აღშფოთდა | 3 წმ | 9 |
@@ -473,9 +473,9 @@ The goose lowers the bottle, sees the raccoon in the snow and freezes. His eyes 
 
 ### კლიპი 24: გასი პიკოს თოვლიდან იღებს
 
-სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 3,4 წამი.
 
-**ფიზიკა:** გასი უკან იხრება და წონით ექაჩება. პიკო ორმოდან ზემოთ ამოდის და ფეხზე დგება. სტაფილო ქვემოთ ვარდება.
+**ფიზიკა:** გასი უკან იხრება და ქაჩავს. პიკო ორმოდან ფეხით ამოდის: ერთი ფეხი მაინც ყოველთვის თოვლს ეხება. ჰაერში არ ხტება და არ ეკიდება. ქუდს კუდით გასწევს.
 
 შეამოწმე: ორმო ცარიელი რჩება. სტაფილო თოვლში წევს.
 
@@ -484,7 +484,7 @@ The goose lowers the bottle, sees the raccoon in the snow and freezes. His eyes 
 | <img src="stills/shot24_1_start.jpg" width="400"> | <img src="stills/shot24_2_end.jpg" width="400"> |
 
 ```text
-The goose hurries to the raccoon, grabs his paw with both wings, leans back and pulls him out of the snow. The raccoon comes out and stands on the snow right of the hole, dizzy, snow on his head. The carrot falls out of his mouth into the snow. The empty hole stays. The bottle stays where it is. Real physics: every body and object has weight, gravity pulls straight down, standing feet stay on the ground. A thrown body moves only after it is hit, flies in one straight line and never turns in the air. Nothing floats, doubles, vanishes or changes shape. Count the objects: a falling object is the same one that was held or stood there before, no second copy appears. Each reaction comes right after its cause. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still. No text, motion lines, smoke or dust. Sound effects only, no music, no voices.
+The goose leans to the raccoon and grabs his paw with both wings, then leans back and pulls slowly. The raccoon climbs out of the hole with his own feet: he puts one foot on the right rim of the hole, pushes up, then puts the other foot on the snow, and stands right of the hole, dizzy, snow on his head. At least one foot of the raccoon always touches the snow. He is heavy, he never jumps, never floats and never swings in the air. His tail brushes the black hat and pushes it a little to the right along the ground. Only when he already stands on both feet, he opens his mouth and the carrot falls straight down into the snow in front of him. The empty hole stays. The bottle stays where it is. One goose, one raccoon, one carrot, one hat, one bottle. Real physics: every body and object has weight, gravity pulls straight down, standing feet stay on the ground. A thrown body moves only after it is hit, flies in one straight line and never turns in the air. Nothing floats, doubles, vanishes or changes shape. Count the objects: a falling object is the same one that was held or stood there before, no second copy appears. Each reaction comes right after its cause. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still. No text, motion lines, smoke or dust. Sound effects only, no music, no voices.
 ```
 
 ### კლიპი 25: პიკო უხსნის: ბალიში მინდა

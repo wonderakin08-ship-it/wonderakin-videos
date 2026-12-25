@@ -6,7 +6,7 @@
 2. თუ 64-საც გასცდი, გააგრძელე 20-დან უკან: 20, 19, 18 და ასე შემდეგ. მონტაჟის Claude 1-დან მოდის, ამიტომ ჯერ STATUS.md შეამოწმე.
 3. ყოველი კლიპი [STATUS.md](STATUS.md)-ში მონიშნე.
 
-150 კრედიტი დაახლოებით 21-35 კლიპებს ჰყოფნის (147 კრედიტი). ყველა კლიპი ქვემოთ მზად არის: სურათები, ტექსტი, სიგრძე და ფაილის სახელი.
+150 კრედიტი დაახლოებით 21-35 კლიპებს ჰყოფნის (150 კრედიტი). ყველა კლიპი ქვემოთ მზად არის: სურათები, ტექსტი, სიგრძე და ფაილის სახელი.
 
 **ვინ ვინ არის:** თუ ამ ფაილით მუშაობ, შენ დამხმარე ხარ, თუნდაც შენც Claude იყო. „მონტაჟის Claude“ სხვაა: ის ამოწმებს კლიპებს და აწყობს ფილმს.
 
@@ -80,18 +80,18 @@ ffmpeg -i shot33.mp4 -vf "scale=320:-1,tile=8x12" -frames:v 1 shot33_check.jpg
 | 21. პიკო კამერაში იყურება და ოხრავს | 3 წმ | 9 | 9 |
 | 22. გასი მოდის და ბოთლიდან სვამს | 4 წმ | 12 | 21 |
 | 23. გასი პიკოს ხედავს და ბოთლს აგდებს | 3 წმ | 9 | 30 |
-| 24. გასი პიკოს თოვლიდან იღებს | 3 წმ | 9 | 39 |
-| 25. პიკო უხსნის: ბალიში მინდა | 3 წმ | 9 | 48 |
-| 26. პიკო უხსნის: ბრუნომ გამომაგდო | 3 წმ | 9 | 57 |
-| 27. გასი აღშფოთდა | 3 წმ | 9 | 66 |
-| 28. გასი კართან მიდის | 4 წმ | 12 | 78 |
-| 29. გასი კარს ფეხით აღებს | 3 წმ | 9 | 87 |
-| 30. გასი ბალიშს ითხოვს | 3 წმ | 9 | 96 |
-| 31. გასი ბალიშს ექაჩება | 3 წმ | 9 | 105 |
-| 32. ბრუნო გასს ისვრის | 3 წმ | 9 | 114 |
-| 33. გასი თოვლში სრიალებს | 4 წმ | 12 | 126 |
-| 34. გასი ხეს ეჯახება და ითიშება | 3 წმ | 9 | 135 |
-| 35. პიკო მეგობარს აღვიძებს | 4 წმ | 12 | 147 |
+| 24. გასი პიკოს თოვლიდან იღებს | 4 წმ | 12 | 42 |
+| 25. პიკო უხსნის: ბალიში მინდა | 3 წმ | 9 | 51 |
+| 26. პიკო უხსნის: ბრუნომ გამომაგდო | 3 წმ | 9 | 60 |
+| 27. გასი აღშფოთდა | 3 წმ | 9 | 69 |
+| 28. გასი კართან მიდის | 4 წმ | 12 | 81 |
+| 29. გასი კარს ფეხით აღებს | 3 წმ | 9 | 90 |
+| 30. გასი ბალიშს ითხოვს | 3 წმ | 9 | 99 |
+| 31. გასი ბალიშს ექაჩება | 3 წმ | 9 | 108 |
+| 32. ბრუნო გასს ისვრის | 3 წმ | 9 | 117 |
+| 33. გასი თოვლში სრიალებს | 4 წმ | 12 | 129 |
+| 34. გასი ხეს ეჯახება და ითიშება | 3 წმ | 9 | 138 |
+| 35. პიკო მეგობარს აღვიძებს | 4 წმ | 12 | 150 |
 
 ### კლიპი 21: პიკო კამერაში იყურება და ოხრავს
 
@@ -147,9 +147,9 @@ The goose lowers the bottle, sees the raccoon in the snow and freezes. His eyes 
 
 ფაილი: `shot24.mp4`. სურათები: [shot24_1_start.jpg](stills/shot24_1_start.jpg), [shot24_2_end.jpg](stills/shot24_2_end.jpg).
 
-სიგრძე: **3 წამი**, 9 კრედიტი. მონტაჟში რჩება დაახლოებით 2,6 წამი.
+სიგრძე: **4 წამი**, 12 კრედიტი. მონტაჟში რჩება დაახლოებით 3,4 წამი.
 
-**ფიზიკა:** გასი უკან იხრება და წონით ექაჩება. პიკო ორმოდან ზემოთ ამოდის და ფეხზე დგება. სტაფილო ქვემოთ ვარდება.
+**ფიზიკა:** გასი უკან იხრება და ქაჩავს. პიკო ორმოდან ფეხით ამოდის: ერთი ფეხი მაინც ყოველთვის თოვლს ეხება. ჰაერში არ ხტება და არ ეკიდება. ქუდს კუდით გასწევს.
 
 შეამოწმე: ორმო ცარიელი რჩება. სტაფილო თოვლში წევს.
 
@@ -158,7 +158,7 @@ The goose lowers the bottle, sees the raccoon in the snow and freezes. His eyes 
 | <img src="stills/shot24_1_start.jpg" width="400"> | <img src="stills/shot24_2_end.jpg" width="400"> |
 
 ```text
-The goose hurries to the raccoon, grabs his paw with both wings, leans back and pulls him out of the snow. The raccoon comes out and stands on the snow right of the hole, dizzy, snow on his head. The carrot falls out of his mouth into the snow. The empty hole stays. The bottle stays where it is. Real physics: every body and object has weight, gravity pulls straight down, standing feet stay on the ground. A thrown body moves only after it is hit, flies in one straight line and never turns in the air. Nothing floats, doubles, vanishes or changes shape. Count the objects: a falling object is the same one that was held or stood there before, no second copy appears. Each reaction comes right after its cause. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still. No text, motion lines, smoke or dust. Sound effects only, no music, no voices.
+The goose leans to the raccoon and grabs his paw with both wings, then leans back and pulls slowly. The raccoon climbs out of the hole with his own feet: he puts one foot on the right rim of the hole, pushes up, then puts the other foot on the snow, and stands right of the hole, dizzy, snow on his head. At least one foot of the raccoon always touches the snow. He is heavy, he never jumps, never floats and never swings in the air. His tail brushes the black hat and pushes it a little to the right along the ground. Only when he already stands on both feet, he opens his mouth and the carrot falls straight down into the snow in front of him. The empty hole stays. The bottle stays where it is. One goose, one raccoon, one carrot, one hat, one bottle. Real physics: every body and object has weight, gravity pulls straight down, standing feet stay on the ground. A thrown body moves only after it is hit, flies in one straight line and never turns in the air. Nothing floats, doubles, vanishes or changes shape. Count the objects: a falling object is the same one that was held or stood there before, no second copy appears. Each reaction comes right after its cause. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still. No text, motion lines, smoke or dust. Sound effects only, no music, no voices.
 ```
 
 ### კლიპი 25: პიკო უხსნის: ბალიში მინდა
