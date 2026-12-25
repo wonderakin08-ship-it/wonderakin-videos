@@ -1,0 +1,157 @@
+# ენოტი და ნამცხვარი, სერია 1: ინსტრუქცია
+
+## 1. რა უნდა გაკეთდეს Flow-ში
+
+- პარამეტრები: **Video, Frames, Omni 1.2 Flash, 16:9, 720p, x1**.
+- ჯერ ჩასვი `start` სურათი, მერე `end`. ჩააკოპირე ტექსტი და დააყენე სიგრძე.
+- სურათები აიღე მხოლოდ ამ საქაღალდიდან: [stills](stills). ძველი სურათები `tmpimg/raccoon`-ში აღარ გამოიყენო.
+- მზა კლიპს დაარქვი, მაგალითად, `shot11.mp4` და ატვირთე ამავე რეპოზიტორიაში.
+
+| კლიპი | სიგრძე | კრედიტი | ვინ აკეთებს |
+|---|---|---|---|
+| 11. იხვის ახლო კადრი | 3 წმ | 9 | თავისუფალია |
+| 15. ძაღლი იღვიძებს (ახალი კლიპი) | 3 წმ | 9 | თავისუფალია |
+| 12. ძაღლი ნამცხვარს ჭამს | 5 წმ | 15 | თავისუფალია |
+| 13. ენოტი ცარიელ ჯამს უყურებს | 3 წმ | 9 | თავისუფალია |
+| 14. ძაღლი ჯამში იხვს აგდებს | 4 წმ | 12 | თავისუფალია |
+| 1. ენოტი კასრიდან გამოდის | 4 წმ | 12 | Claude, 25 დეკემბერი |
+| 2. სკამზე ადის | 4 წმ | 12 | Claude, 25 დეკემბერი |
+| 5. ძაღლი სკამს აცლის | 4 წმ | 12 | Claude, 25 დეკემბერი |
+| 6. ენოტი ვარდება | 3 წმ | 9 | Claude, 25 დეკემბერი |
+
+15 ახალი კლიპია და ფილმში მე-10 და მე-12 კლიპებს შორის ჩაჯდება.
+
+### კლიპი 11: იხვის ახლო კადრი
+
+სიგრძე: **3 წამი**. რეაქცია: ფეხი ჯერ კანკალებს, მერე აჭერს. წივილი ზუსტად დაჭერისას უნდა ისმოდეს.
+
+| start | end |
+|---|---|
+| <img src="stills/shot11_1_start.jpg" width="400"> | <img src="stills/shot11_2_end.jpg" width="400"> |
+
+```text
+The foot rests on the duck and trembles. It slowly presses down and squashes the duck flat with one long loud squeak. Then the foot holds still. The other foot does not move. One duck only. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 15: ძაღლი იღვიძებს (ახალი კლიპი)
+
+სიგრძე: **3 წამი**. რეაქცია: ჯერ ყურები, მერე თვალები, ბოლოს ღიმილი. ეს რეაქცია აკლდა: იხვი წივის, ძაღლი კი არ იღვიძებდა.
+
+| start | end |
+|---|---|
+| <img src="stills/shot15_1_start.jpg" width="400"> | <img src="stills/shot15_2_end.jpg" width="400"> |
+
+```text
+The bulldog sleeps. After one second his ears jump up, as if he heard a loud squeak. Then both eyes open wide, he looks up to the left, sniffs, and a big hungry smile grows on his face. His body and paws do not move. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 12: ძაღლი ნამცხვარს ჭამს
+
+სიგრძე: **5 წამი**. რეაქცია: ყოველ ლუკმაზე ენოტი კრთება. ის არსად იღიმის.
+
+| start | end |
+|---|---|
+| <img src="stills/shot12_1_start.jpg" width="400"> | <img src="stills/shot12_2_end.jpg" width="400"> |
+
+```text
+The bulldog eats the pie in four big bites. Each bite removes a piece of the pie, until only crumbs are left. With each bite the raccoon flinches and looks sadder. He keeps holding the dish and never smiles. The bulldog chews with full cheeks and smiles only at the end. The dish does not move. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 13: ენოტი ცარიელ ჯამს უყურებს
+
+სიგრძე: **3 წამი**. რეაქცია: ჯერ სევდა, მერე ერთი ნელი დახამხამება, მერე დაღლილი სახე.
+
+| start | end |
+|---|---|
+| <img src="stills/shot13_1_start.jpg" width="400"> | <img src="stills/shot13_2_end.jpg" width="400"> |
+
+```text
+The raccoon looks sadly at the empty dish. His tears are gone after one slow blink. One ear rises, and he looks at the camera with a tired, flat face. The dish and the crumbs do not move. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 14: ძაღლი ჯამში იხვს აგდებს
+
+სიგრძე: **4 წამი**. რეაქცია: ენოტის სახე არ იცვლება, მხოლოდ ერთხელ ახამხამებს თვალს.
+
+| start | end |
+|---|---|
+| <img src="stills/shot14_1_start.jpg" width="400"> | <img src="stills/shot14_2_end.jpg" width="400"> |
+
+```text
+The raccoon stares at the camera with a flat face. One bulldog paw comes in from the right, puts one yellow duck into the empty dish and leaves. The duck gives one short squeak. The raccoon does not move, he only blinks once. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 1: ენოტი კასრიდან გამოდის
+
+სიგრძე: **4 წამი**. რეაქცია: სიხარული მხოლოდ მაშინ ჩნდება, როცა ნამცხვარს დაინახავს.
+
+| start | end |
+|---|---|
+| <img src="stills/shot01_1_start.jpg" width="400"> | <img src="stills/shot01_2_end.jpg" width="400"> |
+
+```text
+The raccoon peeks over the barrel and looks left and right. He sneaks out from behind it on two legs and stops beside the yellow duck. He looks up at the pie and clasps his paws in delight. There is only one raccoon. The bulldog stays asleep. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 2: სკამზე ადის
+
+სიგრძე: **4 წამი**. რეაქცია: ჯერ ირხევა, მერე ხარბად იღიმის.
+
+| start | end |
+|---|---|
+| <img src="stills/shot02_1_start.jpg" width="400"> | <img src="stills/shot02_2_end.jpg" width="400"> |
+
+```text
+The raccoon pushes off the ground, steps up onto the green stool with both feet and wobbles once. He leans to the window and holds the pie with the checked cloth, grinning. The pie stays on the sill. The bulldog stays asleep. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 5: ძაღლი სკამს აცლის
+
+სიგრძე: **4 წამი**. რეაქცია: **საწყისი სურათი შეიცვალა:** ენოტი უკვე შეშინებულია და ძაღლი ფხიზლობს, რადგან წინა კადრში სწორედ ეს მოხდა.
+
+| start | end |
+|---|---|
+| <img src="stills/shot05_1_start.jpg" width="400"> | <img src="stills/shot05_2_end.jpg" width="400"> |
+
+```text
+The raccoon is already scared: he holds the pie and stares down at the bulldog. The bulldog smirks and jerks the stool away with his paw. Right after that the raccoon lets go of the pie, tips backward and hangs in the air for one moment, he does not fly. Then he looks at the camera, scared. The pie stays on the sill. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+### კლიპი 6: ენოტი ვარდება
+
+სიგრძე: **3 წამი**. რეაქცია: თავბრუ ეხვევა მხოლოდ დაცემის შემდეგ.
+
+| start | end |
+|---|---|
+| <img src="stills/shot06_1_start.jpg" width="400"> | <img src="stills/shot06_2_end.jpg" width="400"> |
+
+```text
+The raccoon falls fast, tips backward and lands on his back on the stones. Only after the landing he looks dizzy and his head wobbles. He does not touch the duck. The bulldog watches with a sly smile and does not get up. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+```
+
+## 2. როგორ შევამოწმოთ მზა კლიპი
+
+1. ჯერ მოქმედება ხდება, რეაქცია მის შემდეგ, დაახლოებით 0,1-0,3 წამში.
+2. სახე ემოციას ეთანადება: შიშის დროს ენოტი არ იღიმის.
+3. პირველი და ბოლო კადრი სურათებს ემთხვევა.
+4. არაფერი ორმაგდება და უცებ არ იცვლის ადგილს.
+5. კამერა არ მოძრაობს.
+
+## 3. რა ვიპოვე უკვე მზა კლიპებში
+
+არცერთი მზა კლიპი არ არის თავიდან გასაკეთებელი. ეს შეუსაბამობები მონტაჟში სწორდება.
+
+| კლიპი | დრო | რა არ ემთხვევა | გასწორება |
+|---|---|---|---|
+| 3 | 1,6-3,0 წმ | ძაღლი მარჯვნივ იყურება, ენოტი კი მარცხნივ დგას | კადრი სარკისებურად შებრუნდა |
+| 4 | 0-0,5 წმ | ენოტი ზედმეტად დიდხანს იღიმის, როცა ძაღლს თვალი უკვე გახელილი აქვს | დასაწყისი მოიჭრა |
+| 4-დან 5-ზე | გადასვლა | შიშის შემდეგ ენოტი ისევ იღიმოდა, ძაღლს კი ეძინა | მე-5 კლიპს ახალი საწყისი სურათი აქვს |
+| 6-დან 7-ზე | გადასვლა | დაცემული ენოტი უცებ ანკესით დგას | შავი წრიული გადასვლა ჩაჯდება |
+| 7 | 1,9-2,6 წმ | ანკესის ძაფი წყდება | ძაფი მონტაჟში შეივსება |
+| 7 | 3,3-4,0 წმ | ერთი და იგივე ღიმილი მე-8 კლიპშიც მეორდება | ბოლო მოიჭრა |
+| 8 | 3,6-5,0 წმ | გაბრაზებული ძაღლის წინ ენოტი მშვიდად იღიმის, შემდეგ კლიპში კი თვალები დახუჭული აქვს | 3,54 წამზე მოიჭრა |
+| 9-დან 10-ზე | გადასვლა | ცხვირით ცხვირთან დგომის შემდეგ ენოტს უცებ ნამცხვარი უჭირავს | შავი წრიული გადასვლა ჩაჯდება |
+| 10 | 3,2-3,3 წმ | იხვი იჭყლიტება, ახლო კადრი კი ჯერ არ ჩანს | აქ მე-11 კლიპი ჩაჯდება, მერე ენოტის შეშინებული სახე დაბრუნდება |
+| 10-დან 12-ზე | გადასვლა | იხვი წივის, ძაღლს კი ეძინა და უცებ ფეხზე დგას | ახალი კლიპი 15 |
+
+კლიპი 9 კარგია: ენოტი თვალს ახელს, ძაღლს ხედავს და მხოლოდ მერე იღიმის ნერვიულად.
