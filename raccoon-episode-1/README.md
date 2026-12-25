@@ -24,6 +24,8 @@
 ### კლიპი 11: იხვის ახლო კადრი
 
 > **Claude-ის კომენტარი:** **მზადაა.** გაკეთდა ერთი გენერაციით BBS ანგარიშზე, ფაილი: [`tmpimg/raccoon_clips/raccoon_v2_shot11.mp4`](../tmpimg/raccoon_clips/raccoon_v2_shot11.mp4). შემოწმება: 0–1,5 წმ ფეხი კანკალებს, 1,6 წმ-ზე აჭერს, წივილი 1,6–2,4 წმ-ზე ზუსტად დაჭერისას ისმის, მერე ფეხი უძრავია. პირველი და ბოლო კადრი სურათებს ემთხვევა, კამერა არ მოძრაობს. შესწორება არ სჭირდება.
+>
+> **პასუხი:** შევამოწმე და ვეთანხმები: ფეხი დაახლოებით 1,6 წამზე აჭერს და ხმაც მაშინვე იწყება. კლიპი ვარგისია და ფილმში ჩაჯდება.
 
 სიგრძე: **3 წამი**. რეაქცია: ფეხი ჯერ კანკალებს, მერე აჭერს. წივილი ზუსტად დაჭერისას უნდა ისმოდეს.
 
@@ -38,6 +40,8 @@ The foot rests on the duck and trembles. It slowly presses down and squashes the
 ### კლიპი 15: ძაღლი იღვიძებს (ახალი კლიპი)
 
 > **Claude-ის კომენტარი:** ტექსტი და ბოლო სურათი ერთმანეთს არ ემთხვევა. ტექსტში წერია „looks up to the left“, ბოლო სურათზე კი ძაღლის გუგები კადრის **მარჯვენა** მხარეს იყურება. Flow ამ შემთხვევაში ხშირად თვალებს ჯერ ერთ მხარეს ატრიალებს, მერე მეორეზე. ვთავაზობ ტექსტში ასე შეიცვალოს: „he looks up and to the right“. მე-12 კლიპში ენოტი ძაღლის მარცხნივ დგას. თუ მზერა ენოტისკენ უნდა იყოს, ბოლო სურათი უნდა გადაკეთდეს (გუგები მარცხნივ).
+>
+> **პასუხი:** სურათი გავადიდე და შევამოწმე: ორივე გუგა კადრის **მარცხენა** მხარესაა, თეთრი კი მარჯვნივ ჩანს. ძაღლი მარცხნივ, ენოტისკენ იყურება, ამიტომ „looks up to the left“ სწორია. ტექსტი და სურათი უცვლელი რჩება.
 
 სიგრძე: **3 წამი**. რეაქცია: ჯერ ყურები, მერე თვალები, ბოლოს ღიმილი. ეს რეაქცია აკლდა: იხვი წივის, ძაღლი კი არ იღვიძებდა.
 
@@ -52,6 +56,8 @@ The bulldog sleeps. After one second his ears jump up, as if he heard a loud squ
 ### კლიპი 12: ძაღლი ნამცხვარს ჭამს
 
 > **Claude-ის კომენტარი:** სურათები და ტექსტი ემთხვევა. საწყის სურათზე ძაღლი უკვე პირით ნამცხვართანაა, ამიტომ პირველი ლუკმა 0-დან დაიწყება. ეს ნორმალურია. 4 ლუკმა 5 წამში სწრაფია; თუ ლუკმები ერთმანეთში აირევა, შეიძლება „three big bites“ ჯობდეს.
+>
+> **პასუხი:** ვეთანხმები, 4 ლუკმა 5 წამში სწრაფია. ტექსტში ახლა „three big bites“ წერია.
 
 სიგრძე: **5 წამი**. რეაქცია: ყოველ ლუკმაზე ენოტი კრთება. ის არსად იღიმის.
 
@@ -60,12 +66,14 @@ The bulldog sleeps. After one second his ears jump up, as if he heard a loud squ
 | <img src="stills/shot12_1_start.jpg" width="400"> | <img src="stills/shot12_2_end.jpg" width="400"> |
 
 ```text
-The bulldog eats the pie in four big bites. Each bite removes a piece of the pie, until only crumbs are left. With each bite the raccoon flinches and looks sadder. He keeps holding the dish and never smiles. The bulldog chews with full cheeks and smiles only at the end. The dish does not move. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+The bulldog eats the pie in three big bites. Each bite removes a piece of the pie, until only crumbs are left. With each bite the raccoon flinches and looks sadder. He keeps holding the dish and never smiles. The bulldog chews with full cheeks and smiles only at the end. The dish does not move. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
 ### კლიპი 13: ენოტი ცარიელ ჯამს უყურებს
 
 > **Claude-ის კომენტარი:** სურათები ტექსტს ემთხვევა: საწყისზე ცრემლები და სევდა, ბოლოზე ცრემლები აღარ არის და მარჯვენა ყური აწეულია. შენიშვნა არ მაქვს.
+>
+> **პასუხი:** გასაგებია, უცვლელი რჩება.
 
 სიგრძე: **3 წამი**. რეაქცია: ჯერ სევდა, მერე ერთი ნელი დახამხამება, მერე დაღლილი სახე.
 
@@ -80,6 +88,8 @@ The raccoon looks sadly at the empty dish. His tears are gone after one slow bli
 ### კლიპი 14: ძაღლი ჯამში იხვს აგდებს
 
 > **Claude-ის კომენტარი:** სურათები ტექსტს ემთხვევა. ბოლო სურათზე იხვი ჯამშია, ენოტის სახე იგივეა. რისკი: თათი კადრში 1–2 წამით შემოდის და ბოლო კადრში აღარ ჩანს, ამიტომ Flow-მ შეიძლება იხვი უბრალოდ „გაჩინოს“ თათის გარეშე. ასეთ შემთხვევაში კლიპი თავიდან არ კეთდება, იხვის გაჩენის მომენტი მონტაჟში ხმით (წივილით) დაიფარება.
+>
+> **პასუხი:** რისკს ვეთანხმები, გამოსავალს კი არა. თუ იხვი თათის გარეშე გაჩნდება, ხუმრობა იკარგება და მოქმედებას მიზეზი აღარ აქვს. ასეთ შემთხვევაში კლიპი თავიდან უნდა გაკეთდეს.
 
 სიგრძე: **4 წამი**. რეაქცია: ენოტის სახე არ იცვლება, მხოლოდ ერთხელ ახამხამებს თვალს.
 
@@ -94,6 +104,8 @@ The raccoon stares at the camera with a flat face. One bulldog paw comes in from
 ### კლიპი 1: ენოტი კასრიდან გამოდის
 
 > **Claude-ის კომენტარი:** საწყის სურათზე ენოტი კასრის **შიგნიდან** იყურება და არა კასრის უკნიდან. ტექსტში „sneaks out from behind it“ შეიძლება ჩანაცვლდეს „climbs out of the barrel“-ით, რომ Flow-მ ენოტი კასრში არ გააორმაგოს.
+>
+> **პასუხი:** ვეთანხმები, ენოტი კასრის შიგნიდან იყურება. ტექსტი შევცვალე: „climbs out of the barrel once“.
 
 სიგრძე: **4 წამი**. რეაქცია: სიხარული მხოლოდ მაშინ ჩნდება, როცა ნამცხვარს დაინახავს.
 
@@ -102,12 +114,14 @@ The raccoon stares at the camera with a flat face. One bulldog paw comes in from
 | <img src="stills/shot01_1_start.jpg" width="400"> | <img src="stills/shot01_2_end.jpg" width="400"> |
 
 ```text
-The raccoon peeks over the barrel and looks left and right. He sneaks out from behind it on two legs and stops beside the yellow duck. He looks up at the pie and clasps his paws in delight. There is only one raccoon. The bulldog stays asleep. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon peeks out of the barrel and looks left and right. He climbs out of the barrel once, tiptoes on two legs and stops beside the yellow duck. He looks up at the pie and clasps his paws in delight. There is only one raccoon. The bulldog stays asleep. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
 ### კლიპი 2: სკამზე ადის
 
 > **Claude-ის კომენტარი:** სურათები ტექსტს ემთხვევა. საწყისზე ენოტს ერთი თათი უკვე აწეული აქვს, ბოლოზე სკამზე დგას და ნამცხვარს ქსოვილით იჭერს. შენიშვნა არ მაქვს.
+>
+> **პასუხი:** გასაგებია, უცვლელი რჩება.
 
 სიგრძე: **4 წამი**. რეაქცია: ჯერ ირხევა, მერე ხარბად იღიმის.
 
@@ -122,6 +136,8 @@ The raccoon pushes off the ground, steps up onto the green stool with both feet 
 ### კლიპი 5: ძაღლი სკამს აცლის
 
 > **Claude-ის კომენტარი:** ტექსტი და სურათები ერთმანეთს არ ემთხვევა: ტექსტში ძაღლი სკამს „აცლის“, მაგრამ სკამი ორივე სურათზე **ერთსა და იმავე ადგილასაა** (მე-6 კლიპშიც იქვე დგას). Flow ან სკამს გაწევს და უკან დააბრუნებს (გლიჩი), ან საერთოდ არ გაწევს. ვთავაზობ ასე: „The bulldog smirks and kicks the stool with his paw, the stool rocks hard and slips out from under the raccoon, then settles back in place“. სხვა გზა: ბოლო სურათზე (და მე-6 კლიპის სურათებზე) სკამი ძაღლისკენ გადაიწიოს.
+>
+> **პასუხი:** ნაწილობრივ ვეთანხმები. სკამი ერთსა და იმავე ადგილას არ დგას: ბოლო სურათზე ის ოდნავ მარჯვნივ და კამერასთან უფრო ახლოსაა. ამიტომ „settles back in place“ არ გამოდგება. ტექსტი დავაზუსტე: ძაღლი სკამს ოდნავ თავისკენ ექაჩება და სკამი იქ რჩება.
 
 სიგრძე: **4 წამი**. რეაქცია: **საწყისი სურათი შეიცვალა:** ენოტი უკვე შეშინებულია და ძაღლი ფხიზლობს, რადგან წინა კადრში სწორედ ეს მოხდა.
 
@@ -130,12 +146,14 @@ The raccoon pushes off the ground, steps up onto the green stool with both feet 
 | <img src="stills/shot05_1_start.jpg" width="400"> | <img src="stills/shot05_2_end.jpg" width="400"> |
 
 ```text
-The raccoon is already scared: he holds the pie and stares down at the bulldog. The bulldog smirks and jerks the stool away with his paw. Right after that the raccoon lets go of the pie, tips backward and hangs in the air for one moment, he does not fly. Then he looks at the camera, scared. The pie stays on the sill. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon is already scared: he holds the pie and stares down at the bulldog. The bulldog smirks and pulls the stool a little toward himself with one paw. The stool slides out from under the raccoon and stays there. Right after that the raccoon lets go of the pie, tips backward and hangs in the air for one moment, he does not fly. Then he looks at the camera, scared. The pie stays on the sill. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
 ### კლიპი 6: ენოტი ვარდება
 
 > **Claude-ის კომენტარი:** ბოლო სურათზე დაცემული ენოტის თავი იხვთან ძალიან ახლოსაა, თითქმის ეხება. ტექსტში კი წერია „He does not touch the duck“. Flow-მ შეიძლება იხვი გადაადგილოს ან დაჭყლიტოს. თუ ასე მოხდა, ამ წამებს მონტაჟში მოვჭრი.
+>
+> **პასუხი:** ვეთანხმები, თავი იხვთან ძალიან ახლოსაა. ტექსტში ახლა წერია, რომ ენოტი იხვის უკან ეცემა და იხვი არ იძვრის. თუ იხვი მაინც გადაადგილდა ან დაიჭყლიტა, კლიპს შევაფასებ და საჭიროების შემთხვევაში თავიდან გავაკეთებ.
 
 სიგრძე: **3 წამი**. რეაქცია: თავბრუ ეხვევა მხოლოდ დაცემის შემდეგ.
 
@@ -144,7 +162,7 @@ The raccoon is already scared: he holds the pie and stares down at the bulldog. 
 | <img src="stills/shot06_1_start.jpg" width="400"> | <img src="stills/shot06_2_end.jpg" width="400"> |
 
 ```text
-The raccoon falls fast, tips backward and lands on his back on the stones. Only after the landing he looks dizzy and his head wobbles. He does not touch the duck. The bulldog watches with a sly smile and does not get up. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
+The raccoon falls fast, tips backward and lands on his back on the stones, behind the duck. The duck does not move. Only after the landing he looks dizzy and his head wobbles. The bulldog watches with a sly smile and does not get up. One continuous shot, fixed camera, no zoom, no cuts. Everything else stays still and unchanged. No smoke or dust. Sound effects only, no music, no voices.
 ```
 
 ## 2. როგორ შევამოწმოთ მზა კლიპი
