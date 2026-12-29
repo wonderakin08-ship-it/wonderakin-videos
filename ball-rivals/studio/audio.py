@@ -43,7 +43,7 @@ for i,r in enumerate(R.rooms):
         if kind==1: add(mix,t,mar(NOTE[n]*1.5,.18),.10+.22*v,p)
         elif kind==2: add(mix,t,thud(1.5 if n in('zip','sprout') else .8 if n=='boulder' else 1.1),.12+.4*v,p)
         elif kind==3: add(mix,t,mar(NOTE[n]),.13+.33*v,p)
-        elif kind==4: add(mix,t,bonk() if i==5 else ms(mar(NOTE[n]*.75),.6*thud(1.3)),.16+.38*v,p)
+        elif kind==4: add(mix,t,bonk() if any(o['t']=='hammer' for o in R.room(i)[0]) else ms(mar(NOTE[n]*.75),.6*thud(1.3)),.16+.38*v,p)
         elif kind==5: add(mix,t,boing(1.25 if n in('zip','sprout') else .7 if n=='boulder' else 1),.2+.25*v,p)
     for k,(f,n) in enumerate(r['exits']): 
         fq=880*2**([0,2,4,5,7,9,11][k]/12); add(mix,t0+f/60,mar(fq,.3)+.5*mar(fq*1.5,.3),.2)
@@ -58,6 +58,9 @@ for s in R.ep['say']:
     for k,ch in enumerate(s['text'][:11]):
         if ch.isalpha(): add(mix,t0+k*.07,blip(b*(1+.22*((ord(ch)*7)%5-2)/2)),.17)
 F=R.FIN/60; B=F+R.BURP/60
+if R.ep.get('last'):
+    for k,ch in enumerate(R.ep['last'][1][:11]):
+        if ch.isalpha(): add(mix,B+118/60+k*.07,blip(NOTE[R.ep['last'][0]]*.62*(1+.22*((ord(ch)*7)%5-2)/2)),.17)
 for k,f in enumerate((523,659,784,1047)): add(mix,F+.05+k*.11,mar(f,.8)+.4*mar(f*2,.8),.34)
 for f in(523,659,784,1047): add(mix,F+.55,mar(f,1.2),.22)
 add(mix,F+70/60,whoosh(.6,False),.35); add(mix,B-.62,np.concatenate([sweep(80,60,.14,6)]*4),.5); add(mix,B-.03,burp(),.62)

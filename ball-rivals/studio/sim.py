@@ -7,12 +7,14 @@ CH={ # radius, mass, hop eagerness, bounciness
  'blaze':(52,1.0,1.3,.55),'splash':(52,.9,1.0,.6),'boulder':(60,2.4,.45,.2),'zip':(48,.7,1.9,.75),
  'duchess':(52,1.0,.7,.45),'sprout':(46,.6,.9,.6),'boo':(50,.6,.8,.65),'patch':(54,1.2,1.0,.5)}
 ORDER=list(CH)
+WIN=[None,None]; LAY=list(range(7))          # room layouts used by the episode, set from the script's "rooms"
+def setup(script): WIN[1]=script.get('fav'); WIN[0]=script['winner'] if script.get('fav') else None; LAY[:]=script.get('rooms',list(range(7)))
 def top(i): return i*PITCH            # antechamber top of room i
 def gate_y(i): return top(i)+ANTE
 def floor_y(i): return gate_y(i)+BODY # level of the hole
 def room(i):
     """obstacles, local coords: y from gate"""
-    o=[]; hole=540; guide=None
+    o=[]; hole=540; guide=None; i=LAY[i]
     if i==0:
         for r in range(4):
             for k in range(6 if r%2 else 5):
@@ -42,6 +44,28 @@ def room(i):
         hole=540
         o+=[dict(t='spin',x=300,y=230,L=150,n=2,w=3,p=0),dict(t='spin',x=780,y=230,L=150,n=2,w=-3,p=.4),dict(t='bumper',x=540,y=430,r=62),
             dict(t='bumper',x=170,y=560,r=46),dict(t='bumper',x=910,y=560,r=46),dict(t='spin',x=540,y=760,L=185,n=2,w=2.2,p=0)]
+    if i==7: # zigzag of two ramps with bumpers at the turns
+        hole=300
+        o+=[dict(t='ramp',a=(XR,190),b=(400,330)),dict(t='bumper',x=170,y=400,r=54),dict(t='ramp',a=(XL,560),b=(640,690)),
+            dict(t='bumper',x=905,y=620,r=54),dict(t='spin',x=790,y=430,L=95,n=2,w=2.2,p=0)]
+        guide=lambda x,y:(240 if y<330 else 820 if y<690 else 300)
+    if i==8: # twin hammers over a moving shelf
+        hole=540
+        o+=[dict(t='hammer',x=300,y=50,L=300,r=70,amp=.56,w=2.8,p=0),dict(t='hammer',x=780,y=50,L=300,r=70,amp=.56,w=2.8,p=3.14),
+            dict(t='shelf',x=540,amp=230,y=600,L=190,w=1.9,p=0),dict(t='peg',x=190,y=760,r=27),dict(t='peg',x=890,y=760,r=27)]
+    if i==9: # pegs feeding three small spinners
+        hole=800
+        for x in(180,420,660,900): o.append(dict(t='peg',x=x,y=170,r=27))
+        o+=[dict(t='spin',x=230,y=430,L=120,n=2,w=2.6,p=0),dict(t='spin',x=540,y=430,L=120,n=2,w=-2.6,p=.8),dict(t='spin',x=850,y=430,L=120,n=2,w=2.6,p=.4),
+            dict(t='bumper',x=385,y=690,r=54),dict(t='bumper',x=660,y=700,r=46)]
+    if i==10: # shelves above a row of bumpers
+        hole=420
+        o+=[dict(t='shelf',x=540,amp=240,y=220,L=200,w=2.0,p=0),dict(t='shelf',x=540,amp=240,y=420,L=200,w=-2.3,p=.9),
+            dict(t='bumper',x=245,y=650,r=50),dict(t='bumper',x=600,y=660,r=54),dict(t='bumper',x=845,y=690,r=42)]
+    if i==11: # final: bumpers guard the exit
+        hole=540
+        o+=[dict(t='spin',x=540,y=220,L=170,n=2,w=2.6,p=0),dict(t='bumper',x=245,y=480,r=54),dict(t='bumper',x=835,y=480,r=54),
+            dict(t='bumper',x=540,y=600,r=60),dict(t='bumper',x=380,y=770,r=48),dict(t='bumper',x=700,y=770,r=48)]
     return o,hole,guide
 def pose(o,t):
     if o['t']=='spin': return o['x'],o['y'],o['p']+o['w']*t
@@ -81,18 +105,21 @@ def run(args):
     for n,(x,y,vx,vy,a,w) in balls.items():
         r,m,h,e=CH[n]; b=pymunk.Body(m,pymunk.moment_for_circle(m,0,r)); b.position=(x,y); b.velocity=(vx,vy); b.angle=a; b.angular_velocity=w
         c=pymunk.Circle(b,r); c.elasticity=e; c.friction=.35; c.collision_type=1; c.n=n; sp.add(b,c); B[n]=b
-    hits=[]; kicks=[]; now=[0]
+    hits=[]; kicks=[]; robs=[]; now=[0]
     def post(arb,space,data):
         j=arb.total_impulse.length
         s1,s2=arb.shapes; ball=s1 if s1.collision_type==1 else s2; oth=s2 if ball is s1 else s1
         if j<140: return
         hits.append((now[0],oth.collision_type,ball.n,getattr(oth,'n',None),j/CH[ball.n][1],ball.body.position.x,ball.body.position.y))
         if oth.collision_type==5 and arb.is_first_contact:
-            d=(ball.body.position-pymunk.Vec2d(oth.o['x'],oth.o['y']+gy)).normalized(); kicks.append((ball.body,d,oth.o))
+            d=(ball.body.position-pymunk.Vec2d(oth.o['x'],oth.o['y']+gy)).normalized(); kicks.append((ball.body,d,oth.o)); robs.append((now[0],ball.n,ball.body.position.y-fy))
     for k in(1,2,3,4,5): sp.on_collision(1,k,post_solve=post)
     out=[]; exits=[]; clock=0.; fr=0; slow={n:0. for n in B}; OPEN=int(.55*FPS) if i else int(1.5*FPS)
     frames=[]; last=None; bump={}; hopat={n:rnd.uniform(.1,.6) for n in B}; k_after=0
     for n,b in B.items(): b.velocity+=(rnd.uniform(-60,60),rnd.uniform(-120,0))
+    if WIN[0] and i==6: # final: both contestants hop about nervously and the gate opens at a random moment
+        OPEN+=rnd.randint(5,60)
+        for b in B.values(): b.velocity+=(rnd.uniform(-420,420),rnd.uniform(-260,0))
     while True:
         now[0]=fr
         if fr==OPEN: sp.remove(gate)
@@ -113,7 +140,7 @@ def run(args):
             p=b.position; inroom=n not in exits
             if n==last and k_after>=50: continue
             slow[n]=slow[n]+1/FPS if v.length<130 else 0
-            if fr>OPEN+10 and inroom and slow[n]>hopat[n]/CH[n][2]*(2.2 if n==slowpoke else 1):
+            if fr>OPEN+10 and inroom and slow[n]>hopat[n]/CH[n][2]*(2.2 if n==slowpoke else .4 if n==WIN[0] and i<6 else .5 if n==WIN[1] else 1):
                 tx=(guide(p.x,p.y-gy) if guide else hole)
                 dx=tx-p.x; b.velocity=(math.copysign(min(420,120+abs(dx)*.9),dx)+rnd.uniform(-90,90),-rnd.uniform(220,480) if abs(dx)>50 else -80)
                 b.angular_velocity=b.velocity.x/60; slow[n]=0; hopat[n]=rnd.uniform(.12,.7)
@@ -126,23 +153,25 @@ def run(args):
         if last is None and fr>OPEN+11*FPS: return None
         if last is not None:
             if tail==0: 
-                p=B[last].position; return dict(seed=seed,last=last,dur=(lastf-OPEN)/FPS,gap=(lastf-out[-2][0])/FPS if len(out)>1 else 0,h=fy-p.y,first=exits[0],exits=list(exits))
+                p=B[last].position; return dict(seed=seed,last=last,dur=(lastf-OPEN)/FPS,gap=(lastf-out[-2][0])/FPS if len(out)>1 else 0,h=fy-p.y,first=exits[0],exits=list(exits),rob=max([y for f,n,y in robs if n==last and lastf-f<60] or [-999]))
             if fr-lastf>=tail: break
     end={n:(b.position.x,b.position.y,b.velocity.x,b.velocity.y,b.angle,b.angular_velocity) for n,b in B.items() if n!=last}
     return dict(room=i,frames=frames,hits=hits,lastf=lastf,last=last,exits=out,open=OPEN,end=end)
 TAIL=132
 if __name__=='__main__':
     import json
-    script=json.load(open(sys.argv[1])); order=script['out']; pool=Pool(4)
+    script=json.load(open(sys.argv[1])); order=script['out']; setup(script); fav=script.get('fav'); pool=Pool(4)
     line=script['start']; balls={n:(XL+68+k*117,gate_y(0)-62,0,0,0,0) for k,n in enumerate(line)}
     rooms=[]
     for i in range(7):
         tgt=script['dur'][i]
-        res=[r for r in pool.imap_unordered(run,[(i,balls,s,False,0,order[i]) for s in range(script.get('seeds',480))],20) if r and r['last']!=script['winner']]
+        res=[r for r in pool.imap_unordered(run,[(i,balls,s,False,0,order[i]) for s in range(script.get('seeds',480)*(5 if fav and i==6 else 3 if fav and i==0 else 1))],20) if r and r['last']!=script['winner']]
         if not res: sys.exit(f'room {i}: no seed')
         def sc(r):
-            h=r['h']; s=(1.6 if r['last']==order[i] else 0)-abs(r['dur']-tgt)*1.2-(max(0,h-420)/150)-(3 if h<20 else 0)-max(0,r['gap']-1.2)*1.5
+            h=r['h']; s=((5 if fav else 1.6) if r['last']==order[i] else 0)-abs(r['dur']-tgt)*(2.4 if fav and i==0 else 1.2)-(max(0,h-420)/150)-(3 if h<20 else 0)-max(0,r['gap']-1.2)*1.5
             if i<6 and r['first']==order[min(i+1,6)]: s+=.4
+            if fav and i<6: s+=6*(r['first']==fav)-9*(r['last']==fav)
+            if fav and i==6: s+=5*(r['rob']>-430)
             return s
         b=max(res,key=sc); R=run((i,balls,b['seed'],True,TAIL,order[i])); rooms.append(R); balls=R['end']
         order=order[:i]+[b['last']]+[n for n in order[i:] if n!=b['last']]

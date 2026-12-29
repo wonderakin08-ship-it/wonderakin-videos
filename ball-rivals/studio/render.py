@@ -2,10 +2,10 @@ import sys, json, pickle, math, random, subprocess, os
 from multiprocessing import Process
 import pymunk
 from art import *
-from sim import room,pose,top,gate_y,floor_y,CH,XL,XR,ANTE,BODY,PITCH,HOLE,TAIL,FPS,ORDER
+from sim import setup,room,pose,top,gate_y,floor_y,CH,XL,XR,ANTE,BODY,PITCH,HOLE,TAIL,FPS,ORDER
 VW,VH=1080,1920; Z0=.95; OFF=250
 BG=[(140,208,238),(164,222,172),(250,200,146),(204,182,242),(250,224,138),(246,166,164),(104,112,182),(255,216,116)]
-ep=json.load(open(sys.argv[1])); rooms=pickle.load(open(sys.argv[2],'rb')); outp=sys.argv[3]
+ep=json.load(open(sys.argv[1])); BG=[BG[k] for k in ep.get('bg',range(8))]; setup(ep); rooms=pickle.load(open(sys.argv[2],'rb')); outp=sys.argv[3]
 win=[n for n in ORDER if n not in [r['last'] for r in rooms]][0]; NR=len(rooms)
 order=[r['last'] for r in rooms]; starts=[0]
 for r in rooms: starts.append(starts[-1]+len(r['frames']))
@@ -15,6 +15,9 @@ back=lambda x:1+2.7*(min(1,x)-1)**3+1.7*(min(1,x)-1)**2 if x>0 else 0
 def eas(a,b,k):return ease((k-a)/(b-a))
 PTS=[10,7,5,4,3,2,1,0]; rank=[win]+order[::-1]
 BURP=int(2.6*FPS)
+if ep.get('prev'): # season table = points so far + this episode; ties go to whoever placed higher today
+    got=dict(zip(rank,PTS)); tot={n:ep['prev'][n]+got[n] for n in rank}
+    ep['standings']=[(n,tot[n],got[n]) for n in sorted(rank,key=lambda n:(-tot[n],rank.index(n)))]
 def finale():
     sp=pymunk.Space(); sp.gravity=(0,1500); sp.iterations=20; S=sp.static_body
     for a,b in(((XL-40,FLOOR-3000),(XL-40,FLOOR+50)),((XR+40,FLOOR-3000),(XR+40,FLOOR+50)),((0,FLOOR+40),(1080,FLOOR+40))):
@@ -114,10 +117,11 @@ def dyn(c,i,fr,r,g0):
             px,py=o['x'],o['y']+gy; c.drawLine(px,py,x,y,P(OUT,26)); c.drawLine(px,py,x,y,P(C(214,140,74),15)); c.drawCircle(px,py,18,P(OUT)); 
             c.drawCircle(x,y,o['r'],skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial((x-22,y-26),o['r']*1.6,[C(150,156,180),C(64,66,90)]))); c.drawCircle(x,y,o['r'],P(OUT,7)); text(c,'BONK',x,y+13,38)
 def gate(c,i,op):
-    """trapdoor in two leaves; op 0..1"""
+    """floor hatch in two leaves; op 0..1"""
     y=gate_y(i)+12; 
-    for sx,x in((1,XL),(-1,XR)):
-        c.save(); c.translate(x,y); c.rotate(sx*86*ease(op)); 
+    if op>=1: return
+    for sx,x in((1,XL),(-1,XR)):   # leaves slide into the side walls, so they never cross an obstacle
+        c.save(); c.clipRect(skia.Rect.MakeLTRB(XL,y-40,XR,y+40)); c.translate(x-sx*480*ease(op),y); 
         q=skia.Rect.MakeLTRB(0,-13,480,13) if sx>0 else skia.Rect.MakeLTRB(-480,-13,0,13)
         c.drawRect(q,P(C(255,214,60))); c.save(); c.clipRect(q)
         for k in range(-7,8): c.drawPath(path((k*70,-14),(k*70+34,-14),(k*70+14,14),(k*70-20,14)),P(OUT))
@@ -226,7 +230,7 @@ def draw(c,g):
     if not fin:
         for ff,n in r['exits']:
             d=f-ff
-            if 0<=d<34 and k<14: v=b[n]; text(c,'SAFE!',v[0]+(130 if v[0]<800 else -130),v[1]+14-d*.4,44,C(120,240,120),12,a=int(255*(1-max(0,d-20)/14)))
+            if 0<=d<34 and k<14: v=b[n]; text(c,'FIRST!' if n==ep.get('fav') and n==r['exits'][0][1] else 'SAFE!',v[0]+(130 if v[0]<800 else -130),v[1]+14-d*.4,44,C(255,226,70) if n==ep.get('fav') and n==r['exits'][0][1] else C(120,240,120),12,a=int(255*(1-max(0,d-20)/14)))
         if k<0 and f>r['open'] and len(left)==2:
             for n in left: text(c,n.upper(),b[n][0],b[n][1]-CH[n][0]-(44 if n in('sprout','blaze','duchess') else 18),34,0xffffffff,10)
         for s in ep['say']:
@@ -256,6 +260,7 @@ def draw(c,g):
                 if j%2==0: c.drawRoundRect(skia.Rect.MakeXYWH(-405,y-44,810,88),20,20,P(0xffffffff,a=22))
                 text(c,str(j+1),-365,y+18,50,0xffffffff); ball(c,n,-270,y+6,30,mood='happy' if j==0 else 'calm',t=t); text(c,n.upper(),-215,y+18,52,0xffffffff,align=0); text(c,f'+{g_}',210,y+16,40,C(150,240,140)); text(c,str(p),370,y+20,58,C(255,226,70),align=1)
             text(c,ep['cta'],0,455,50,0xffffffff); c.restore()
+        if ep.get('last'): big(c,ep['last'][0].upper()+': “'+ep['last'][1]+'”',1610,84,f-BURP-118,shade(COL[ep['last'][0]],1.1))
 def work(a,b,fn):
     s=skia.Surface(VW,VH); c=s.getCanvas()
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','60','-i','-','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-threads','1',fn],stdin=subprocess.PIPE)
