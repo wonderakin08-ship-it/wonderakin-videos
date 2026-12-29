@@ -88,22 +88,22 @@
    "room": 3,
    "t": 0.0,
    "d": 0.9,
-   "who": "patch",
-   "text": "I have a plan."
+   "who": "zip",
+   "text": "Fire? I'm faster."
   },
   {
    "room": 4,
    "t": 0.0,
    "d": 0.9,
-   "who": "splash",
-   "text": "Is it snack time?"
+   "who": "patch",
+   "text": "I have a plan."
   },
   {
    "room": 5,
    "t": 0.0,
    "d": 0.9,
-   "who": "boo",
-   "text": "He can't see me."
+   "who": "splash",
+   "text": "I'll put it out!"
   },
   {
    "room": 6,
@@ -123,18 +123,89 @@
  "quip": {
   "sprout": "LAST TIME'S WINNER",
   "duchess": "STILL WANTS THAT REFUND",
-  "patch": "WALKED THE PLANK",
+  "patch": "THE PLAN WAS BAD",
   "boo": "MUNCH SEES GHOSTS",
-  "splash": "IT WAS SNACK TIME",
+  "splash": "COULD NOT PUT IT OUT",
   "zip": "FAST FOOD",
   "blaze": "SO CLOSE"
  },
- "table": "SEASON 1 · EPISODE 2",
+ "table": "SEASON 1 \u00b7 EPISODE 2",
  "standings": null,
  "cta": "WHO WINS EPISODE 3?",
  "seeds": 700,
  "last": [
   "blaze",
   "REMATCH!"
+ ],
+ "bombs": [
+  [],
+  [
+   [
+    365,
+    800
+   ],
+   [
+    715,
+    800
+   ]
+  ],
+  [],
+  [],
+  [
+   [
+    330,
+    490
+   ],
+   [
+    520,
+    850
+   ]
+  ],
+  [
+   [
+    760,
+    830
+   ],
+   [
+    240,
+    720
+   ]
+  ],
+  [
+   [
+    540,
+    860
+   ]
+  ]
+ ],
+ "spit": [
+  0,
+  0,
+  0,
+  75,
+  0,
+  95,
+  80
+ ],
+ "fx": {
+  "rage": [
+   0.35,
+   0.45,
+   0.8,
+   0.95,
+   1.1,
+   1.3,
+   1.6,
+   0.5
+  ]
+ },
+ "twist": [
+  null,
+  "DO NOT TOUCH THE BOMBS",
+  "BLAZE IS HEATING UP",
+  "MUNCH SPITS FIRE",
+  "WATCH YOUR STEP",
+  "FIRE AND BOMBS",
+  "FULL POWER"
  ]
 }

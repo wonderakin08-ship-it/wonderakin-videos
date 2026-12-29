@@ -8,7 +8,10 @@ CH={ # radius, mass, hop eagerness, bounciness
  'duchess':(52,1.0,.7,.45),'sprout':(46,.6,.9,.6),'boo':(50,.6,.8,.65),'patch':(54,1.2,1.0,.5)}
 ORDER=list(CH)
 WIN=[None,None]; LAY=list(range(7))          # room layouts used by the episode, set from the script's "rooms"
-def setup(script): WIN[1]=script.get('fav'); WIN[0]=script['winner'] if script.get('fav') else None; LAY[:]=script.get('rooms',list(range(7)))
+EXIT=[None]*7                # per room: None (fixed funnel) or a moving hatch, see hatch()
+BOMBS=[[]]*7; SPIT=[0]*7     # per room: bomb positions; frames between Munch's fireballs (0 = none)
+BR=44; FR=30; BLAST=300
+def setup(script): BOMBS[:]=script.get('bombs',[[]]*7); SPIT[:]=script.get('spit',[0]*7); WIN[1]=script.get('fav'); WIN[0]=script['winner'] if script.get('fav') else None; LAY[:]=script.get('rooms',list(range(7))); EXIT[:]=script.get('exit',[None]*7)
 def top(i): return i*PITCH            # antechamber top of room i
 def gate_y(i): return top(i)+ANTE
 def floor_y(i): return gate_y(i)+BODY # level of the hole
@@ -72,6 +75,28 @@ def pose(o,t):
     if o['t']=='shelf': return o['x']+o['amp']*math.sin(o['w']*t+o['p']),o['y'],0
     if o['t']=='hammer':
         a=o['amp']*math.sin(o['w']*t+o['p']); return o['x']+o['L']*math.sin(a),o['y']+o['L']*math.cos(a),-a
+class Hatch:
+    """floor hatch that slides along the floor. modes: sine; dart (rests, then jumps elsewhere); dodge (flees the nearest ball, then has to catch its breath)"""
+    def __init__(s,cfg,rnd):
+        s.c=cfg; s.r=rnd; s.t=0; s.p=rnd.uniform(0,6.28); s.x=540+(cfg.get('amp',0)*math.sin(s.p)); s.v=0; s.busy=0; s.timer=rnd.uniform(.3,.9); s.goal=s.x
+        if cfg['m']!='sine': s.x=s.goal=rnd.uniform(250,830)
+    def step(s,dt,balls):
+        c=s.c; s.t+=dt; x0=s.x; s.timer-=dt
+        if c['m']=='sine': s.x=540+c['amp']*math.sin(s.p+c['w']*s.t); s.busy=1
+        else:
+            if s.timer<0:
+                s.busy=1-s.busy; s.timer=(c['run'] if s.busy else c['rest'])*s.r.uniform(.8,1.2)
+                if s.busy and c['m']=='dart': s.goal=s.r.uniform(190,890) if abs(s.x-540)<140 else 1080-s.x+s.r.uniform(-90,90)
+            tv=0
+            if s.busy and c['m']=='dodge' and balls:
+                near=min(balls,key=lambda p:abs(p[0]-s.x)+.6*abs(p[1])); d=s.x-near[0]
+                if s.goal is None or s.x<185 or s.x>895: s.goal=1 if s.x<540 else -1
+                elif s.goal not in(1,-1): s.goal=1 if d>0 else -1
+                tv=s.goal*c['v']
+            if not s.busy and c['m']=='dodge': s.goal=0
+            if c['m']=='dart' and s.busy: tv=max(-c['v'],min(c['v'],(s.goal-s.x)*9))
+            s.v+=(tv-s.v)*min(1,dt*14); s.x+=s.v*dt
+        s.x=max(150,min(930,s.x)); return (s.x-x0)/dt
 def run(args):
     """one room. balls: {name:(x,y,vx,vy,ang,w)} waiting on the gate of room i"""
     i,balls,seed,rec,tail,slowpoke=args
@@ -81,8 +106,11 @@ def run(args):
     def seg(a,b,r=12,e=.4,f=.25,ct=2,body=None):
         s=pymunk.Segment(body or S,a,b,r); s.elasticity=e; s.friction=f; s.collision_type=ct; return s
     st=[seg((XL-40,top(i)-900),(XL-40,fy+900),40),seg((XR+40,top(i)-900),(XR+40,fy+900),40)]
-    hl,hr=hole-HOLE/2,hole+HOLE/2
-    st+=[seg((XL,fy-min(150,(hl-XL)*.42)),(hl-10,fy+4),14,.3,.1),seg((XR,fy-min(150,(XR-hr)*.42)),(hr+10,fy+4),14,.3,.1),
+    hat=Hatch(EXIT[i],rnd) if EXIT[i] else None; hl,hr=hole-HOLE/2,hole+HOLE/2
+    if hat:
+        hb=pymunk.Body(body_type=pymunk.Body.KINEMATIC); hb.position=(hat.x,fy); e=HOLE/2+10
+        sp.add(hb,seg((-1500,0),(-e,0),14,.3,.35,2,hb),seg((e,0),(1500,0),14,.3,.35,2,hb),seg((-e,0),(-e,60),14,.2,.1,2,hb),seg((e,0),(e,60),14,.2,.1,2,hb))
+    else: st+=[seg((XL,fy-min(150,(hl-XL)*.42)),(hl-10,fy+4),14,.3,.1),seg((XR,fy-min(150,(XR-hr)*.42)),(hr+10,fy+4),14,.3,.1),
          seg((hl-10,fy),(hl-10,fy+70),14,.2,.1),seg((hr+10,fy),(hr+10,fy+70),14,.2,.1)]
     st.append(seg((XL,gate_y(i+1)+12),(XR,gate_y(i+1)+12),12,.3,.6))
     gate=seg((XL,gy+12),(XR,gy+12),12,.3,.6); sp.add(gate)
@@ -101,6 +129,8 @@ def run(args):
                 c=pymunk.Circle(b,o['r']); c.elasticity=.9; c.collision_type=4; sh=[c]
             sp.add(b,*sh); kin.append((o,b))
     sp.add(*st)
+    BM=[dict(x=x,y=y+gy,s=0,t=0) for x,y in BOMBS[i]]; FB=[]; booms=[]; spits=[]; pend=[]; nextspit=[0]   # bombs, fireballs
+    for q in BM: c=pymunk.Circle(S,BR,(q['x'],q['y'])); c.elasticity=.6; c.friction=.2; c.collision_type=7; c.bomb=q; q['c']=c; sp.add(c)
     B={}
     for n,(x,y,vx,vy,a,w) in balls.items():
         r,m,h,e=CH[n]; b=pymunk.Body(m,pymunk.moment_for_circle(m,0,r)); b.position=(x,y); b.velocity=(vx,vy); b.angle=a; b.angular_velocity=w
@@ -114,6 +144,29 @@ def run(args):
         if oth.collision_type==5 and arb.is_first_contact:
             d=(ball.body.position-pymunk.Vec2d(oth.o['x'],oth.o['y']+gy)).normalized(); kicks.append((ball.body,d,oth.o)); robs.append((now[0],ball.n,ball.body.position.y-fy))
     for k in(1,2,3,4,5): sp.on_collision(1,k,post_solve=post)
+    def lit(arb,space,data):
+        for q in arb.shapes:
+            if q.collision_type==7 and q.bomb['s']==0 and last is None: q.bomb.update(s=1,t=.32)
+    def burn(arb,space,data):
+        for q in arb.shapes:
+            if q.collision_type==6 and q.fire['on']:   # bounces twice off the room, bursts on a ball or a bomb
+                if not any(z.collision_type in(1,7) for z in arb.shapes) and last is None:
+                    if not arb.is_first_contact: continue
+                    q.fire['n']+=1; hits.append((now[0],6,'blaze',None,300,q.body.position.x,q.body.position.y))
+                    if q.fire['n']<3: continue
+                q.fire['on']=0; pend.append((q.fire,'fire'))
+            if q.collision_type==7 and q.bomb['s']<2: q.bomb.update(s=1,t=min(q.bomb['t'] or 9,.05))
+    sp.on_collision(1,7,post_solve=lit)
+    for k in(1,2,3,4,5,7): sp.on_collision(6,k,post_solve=burn)
+    def boom(x,y,R,pw,kind,f):
+        vic=[]
+        for n,b in B.items():
+            d=b.position-pymunk.Vec2d(x,y); D=d.length
+            if n in exits or D>R+CH[n][0]: continue
+            u=max(.35,1-max(0,D-60)/R); v=b.velocity*.3+d.normalized()*pw*u/CH[n][1]**.35; b.velocity=(v.x,max(-880,v.y)); b.angular_velocity+=v.x/40; vic.append(n); robs.append((f,n,b.position.y-fy))
+        for q in BM:
+            if q['s']==0 and math.hypot(q['x']-x,q['y']-y)<R: q.update(s=1,t=.12)
+        booms.append((f,x,y,R,kind,vic))
     out=[]; exits=[]; clock=0.; fr=0; slow={n:0. for n in B}; OPEN=int(.55*FPS) if i else int(1.5*FPS)
     frames=[]; last=None; bump={}; hopat={n:rnd.uniform(.1,.6) for n in B}; k_after=0
     for n,b in B.items(): b.velocity+=(rnd.uniform(-60,60),rnd.uniform(-120,0))
@@ -131,24 +184,41 @@ def run(args):
             for o,b in kin:
                 x0,y0,a0=pose(o,clock); x1,y1,a1=pose(o,clock+dt); b.position=(x0,y0+gy); b.angle=a0
                 b.velocity=((x1-x0)/dt,(y1-y0)/dt); b.angular_velocity=(a1-a0)/dt
+            if hat:
+                vx=hat.step(dt,[(b.position.x,fy-b.position.y) for n,b in B.items() if n not in exits]) if last is None else 0
+                hb.velocity=(vx,0)
             sp.step(dt); clock+=dt
+            if hat: hb.position=(hat.x,fy)
+            if last is None:
+                for q in BM:
+                    if q['s']==1:
+                        q['t']-=dt
+                        if q['t']<=0: q['s']=2; sp.remove(q['c']); boom(q['x'],q['y'],BLAST,1150,'bomb',fr)
+            for q,kd in pend: boom(q['b'].position.x,q['b'].position.y,170,760,'fire',fr) if last is None else booms.append((fr,q['b'].position.x,q['b'].position.y,110,'puff',[])); sp.remove(q['b'],q['c'])
+            pend.clear()
             for b,d,o in kicks: b.velocity=b.velocity*.35+d*780; bump[(o['x'],o['y'])]=fr
             kicks.clear()
+        if SPIT[i] and last is None and fr>=OPEN+40+nextspit[0]:   # Munch spits a fireball at someone still in the room
+            nextspit[0]=fr-OPEN-40+int(SPIT[i]*rnd.uniform(.8,1.25)); tg=[b for n,b in B.items() if n not in exits and b.position.y>top(i)+520]
+            if tg:
+                p=rnd.choice(tg).position; x0,y0=540,top(i)+215; T=max(.35,math.hypot(p.x-x0,p.y-y0)/1050); vx,vy=(p.x-x0)/T,(p.y-y0)/T-750*T
+                b=pymunk.Body(.5,pymunk.moment_for_circle(.5,0,FR)); b.position=(x0,y0); b.velocity=(vx,vy); c=pymunk.Circle(b,FR); c.collision_type=6; c.elasticity=.95; q=dict(b=b,c=c,on=1,n=0,id=len(spits)); c.fire=q; sp.add(b,c); FB.append(q); spits.append((fr,vx,vy))
         for n,b in B.items():
             v=b.velocity
             if v.length>1500: b.velocity=v*(1500/v.length)
             p=b.position; inroom=n not in exits
             if n==last and k_after>=50: continue
-            slow[n]=slow[n]+1/FPS if v.length<130 else 0
+            slow[n]=slow[n]+1/FPS if v.length<130 or (hat and abs(v.y)<45 and p.y>fy-90) else 0
             if fr>OPEN+10 and inroom and slow[n]>hopat[n]/CH[n][2]*(2.2 if n==slowpoke else .4 if n==WIN[0] and i<6 else .5 if n==WIN[1] else 1):
-                tx=(guide(p.x,p.y-gy) if guide else hole)
+                tx=hat.x+hat.v*.25 if hat else (guide(p.x,p.y-gy) if guide else hole)
                 dx=tx-p.x; b.velocity=(math.copysign(min(420,120+abs(dx)*.9),dx)+rnd.uniform(-90,90),-rnd.uniform(220,480) if abs(dx)>50 else -80)
                 b.angular_velocity=b.velocity.x/60; slow[n]=0; hopat[n]=rnd.uniform(.12,.7)
             if not inroom and slow[n]>.5 and rnd.random()<.02: b.velocity=(rnd.uniform(-60,60),-rnd.uniform(150,300)); slow[n]=0
             if inroom and p.y>fy+75: exits.append(n); out.append((fr,n))
         if last is None and len(exits)==len(B)-1:
             last=[n for n in B if n not in exits][0]; lastf=fr; lp=tuple(B[last].position)
-        if rec: frames.append(dict(b={n:(b.position.x,b.position.y,b.angle,b.velocity.x,b.velocity.y,n in exits) for n,b in B.items()},ck=clock,k=k_after if last else -1,bump=dict(bump)))
+            if hat: sp.add(seg((-HOLE,0),(HOLE,0),14,.3,.35,2,hb))   # the hatch slams shut behind the last survivor
+        if rec: frames.append(dict(b={n:(b.position.x,b.position.y,b.angle,b.velocity.x,b.velocity.y,n in exits) for n,b in B.items()},ck=clock,k=k_after if last else -1,fb=[(q['id'],*q['b'].position,*q['b'].velocity) for q in FB if q['on']],bomb=[(q['x'],q['y'],q['s'],q['t']) for q in BM],bump=dict(bump),hole=(hat.x,hat.v if hat.c['m']!='sine' else hat.c['amp']*hat.c['w']*math.cos(hat.p+hat.c['w']*hat.t),hat.busy) if hat else None))
         fr+=1
         if last is None and fr>OPEN+11*FPS: return None
         if last is not None:
@@ -156,7 +226,7 @@ def run(args):
                 p=B[last].position; return dict(seed=seed,last=last,dur=(lastf-OPEN)/FPS,gap=(lastf-out[-2][0])/FPS if len(out)>1 else 0,h=fy-p.y,first=exits[0],exits=list(exits),rob=max([y for f,n,y in robs if n==last and lastf-f<60] or [-999]))
             if fr-lastf>=tail: break
     end={n:(b.position.x,b.position.y,b.velocity.x,b.velocity.y,b.angle,b.angular_velocity) for n,b in B.items() if n!=last}
-    return dict(room=i,frames=frames,hits=hits,lastf=lastf,last=last,exits=out,open=OPEN,end=end)
+    return dict(room=i,frames=frames,hits=hits,lastf=lastf,last=last,exits=out,open=OPEN,end=end,booms=booms,spits=spits)
 TAIL=132
 if __name__=='__main__':
     import json

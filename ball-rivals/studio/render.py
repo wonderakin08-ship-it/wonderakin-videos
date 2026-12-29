@@ -2,10 +2,11 @@ import sys, json, pickle, math, random, subprocess, os
 from multiprocessing import Process
 import pymunk
 from art import *
-from sim import setup,room,pose,top,gate_y,floor_y,CH,XL,XR,ANTE,BODY,PITCH,HOLE,TAIL,FPS,ORDER
+import fx as FXL
+from sim import BR,FR,setup,EXIT,room,pose,top,gate_y,floor_y,CH,XL,XR,ANTE,BODY,PITCH,HOLE,TAIL,FPS,ORDER
 VW,VH=1080,1920; Z0=.95; OFF=250
 BG=[(140,208,238),(164,222,172),(250,200,146),(204,182,242),(250,224,138),(246,166,164),(104,112,182),(255,216,116)]
-ep=json.load(open(sys.argv[1])); BG=[BG[k] for k in ep.get('bg',range(8))]; setup(ep); rooms=pickle.load(open(sys.argv[2],'rb')); outp=sys.argv[3]
+ep=json.load(open(sys.argv[1])); BG=[BG[k] for k in ep.get('bg',range(8))]; setup(ep); rooms=pickle.load(open(sys.argv[2],'rb')); outp=sys.argv[3]; FX=ep.get('fx')
 win=[n for n in ORDER if n not in [r['last'] for r in rooms]][0]; NR=len(rooms)
 order=[r['last'] for r in rooms]; starts=[0]
 for r in rooms: starts.append(starts[-1]+len(r['frames']))
@@ -56,6 +57,36 @@ for g in range(NF):
         hu[n]=max(0,hu[n]-1)
     for n in hits.get(g,[]): hu[n]=20
     TILT.append(dict(st));SQ.append(dict(sq));HURT.append(dict(hu));prev=b
+# ---------- effects tables
+SPARK={}; CRACK=[]
+if FX:
+    cool={}
+    for i,rr in enumerate(rooms):
+        for f,kind,n,o,j,x,y in rr['hits']:
+            g=starts[i]+f
+            if g-cool.get(n,-99)<9: continue
+            if j>(560 if kind in(4,5) else 760): cool[n]=g; SPARK.setdefault(g,[]).append((x,y,min(1,(j-500)/900),n))
+            if kind==2 and j>520 and top(i)+ANTE+90<y<floor_y(i)-140 and (x<XL+CH[n][0]+5 or x>XR-CH[n][0]-5) and all(abs(y-q[2])>110 or q[1]!=(-1 if x<540 else 1) for q in CRACK): CRACK.append((g,-1 if x<540 else 1,y,min(1,j/1400),i))
+RAGE=(FX or {}).get('rage',[0]*8)     # Blaze's fire, room by room (index 7 = finale)
+BOOM=[(starts[i]+f,x,y,R_,kd,vic,i) for i,rr in enumerate(rooms) for f,x,y,R_,kd,vic in rr.get('booms',[])]
+if RAGE[2]:   # from room 3 on, whatever Blaze hits catches fire for a moment (picture only)
+    c0=-99
+    for i,rr in enumerate(rooms):
+        for f,kind,n,o,j,x,y in rr['hits']:
+            if n=='blaze' and i>=2 and j>430 and kind in(2,3,4,5) and starts[i]+f-c0>16 and f<rr['lastf'] and y<floor_y(i)-40: c0=starts[i]+f; BOOM.append((c0,x,y,125,'touch',[],i))
+SPITS=[(starts[i]+f,vx,vy) for i,rr in enumerate(rooms) for f,vx,vy in rr.get('spits',[])]
+SOOT={}
+for g_,x_,y_,R_,kd_,vic,i_ in BOOM:
+    for n in vic: SOOT.setdefault(n,[]).append(g_); [HURT[q].__setitem__(n,max(HURT[q][n],g_+34-q)) for q in range(g_,min(NF,g_+34))]
+def track(n,g,m=11):
+    p=[]; 
+    for q in range(m):
+        if g-q<0: break
+        b=allb(g-q)
+        if n not in b: break
+        if p and math.hypot(b[n][0]-p[-1][0],b[n][1]-p[-1][1])>60: break
+        p.append(b[n][:2])
+    return p
 # ---------- static room art
 def room_pic(i):
     S=1.25; s=skia.Surface(int(VW*S)+0,int(PITCH*S)+2); c=s.getCanvas(); c.scale(S,S); base=BG[i%8]
@@ -78,7 +109,7 @@ def room_pic(i):
     dark=shade(base,.5); 
     if i<NR:
         obs,hole,_=room(i); fy=ANTE+BODY; hl,hr=hole-HOLE/2,hole+HOLE/2
-        for q in(path((XL-10,fy-min(150,(hl-XL)*.42)-12),(hl-6,fy-8),(hl,fy+78),(XL-10,fy+78)),path((XR+10,fy-min(150,(XR-hr)*.42)-12),(hr+6,fy-8),(hr,fy+78),(XR+10,fy+78))):
+        for q in() if EXIT[i] else (path((XL-10,fy-min(150,(hl-XL)*.42)-12),(hl-6,fy-8),(hl,fy+78),(XL-10,fy+78)),path((XR+10,fy-min(150,(XR-hr)*.42)-12),(hr+6,fy-8),(hr,fy+78),(XR+10,fy+78))):
             c.drawPath(q,P(shade(base,.62))); c.save(); c.clipPath(q); 
             for k in range(-2,14): c.drawPath(path((k*110,fy-200),(k*110+30,fy-200),(k*110-70,fy+90),(k*110-100,fy+90)),P(shade(base,.55)))
             c.restore(); c.drawPath(q,P(OUT,7))
@@ -148,6 +179,11 @@ def big(c,s,y,size,k,col=0xffffffff,out=None):
     f=skia.Font(TF,size); w=f.measureText(s); size=min(size,size*980/w); c.save(); c.translate(540,y); c.scale(q,q); text(c,s,0,0,size,col,size*.22); text(c,s,0,0,size,col); c.restore()
 def dead_at(g):
     return {r['last']:starts[i]+r['lastf']+48 for i,r in enumerate(rooms) if g>=starts[i]+r['lastf']+48}
+def floor(c,j,fr,k,g):
+    if j>=NR or not EXIT[j]: return
+    F=rooms[j]['frames']; h=(fr or F[0])['hole']; b=(fr or F[0])['b']; m=EXIT[j]['m']; x,v,busy=h; v=v if fr and k<0 else 0
+    rem=[q for n,q in b.items() if not q[5]] or [(540,floor_y(j)-900)]; q=min(rem,key=lambda q:math.hypot(q[0]-x,(q[1]-floor_y(j))*.7)); dx,dy=q[0]-x,q[1]-floor_y(j)-40; d=math.hypot(dx,dy)+1
+    FXL.hatch(c,x,v,busy,m,floor_y(j),0 if k<0 else min(1,k/5),shade(BG[j%8],.62),XL,XR,HOLE,g/60,(dx/d*.8,dy/d*.8),sign=1 if k<90 else 1-eas(90,108,k) if j==max(q for q in range(NR) if starts[q]<=g) and g<FIN else 0)
 def draw(c,g):
     t=g/FPS; fin=g>=FIN
     if fin: i=NR; f=g-FIN; fr=None; k=-1; r=None
@@ -163,6 +199,8 @@ def draw(c,g):
         lx,ly=b[r['last']][:2] if k<50 else r['frames'][r['lastf']+49]['b'][r['last']][:2]
         zoom=eas(0,16,k)*(1-eas(60,86,k)); z=Z0+zoom*.55
         if 46<=k<66: shake=16*(1-(k-46)/20)
+    for q in BOOM:
+        if 0<=g-q[0]<16 and q[4] in('bomb','fire'): shake=max(shake,(20 if q[4]=='bomb' else 8)*(1-(g-q[0])/16))
     if not fin and i==0 and g<24: z=Z0+.12*(1-ease(g/24))
     # screen y of the world origin line keeps focus point fixed, drifting to centre
     c.save(); c.clear(C(*[int(v*.4) for v in BG[i%8]]))
@@ -176,6 +214,12 @@ def draw(c,g):
         if j not in PIC: PIC[j]=room_pic(j)
         im,S=PIC[j]; c.drawImageRect(im,skia.Rect.MakeXYWH(0,top(j),im.width()/S,im.height()/S),skia.SamplingOptions(skia.FilterMode.kLinear))
     if i==0: c.drawRect(skia.Rect.MakeLTRB(-60,-1200,1140,0),P(shade(BG[0],.5)))
+    for g0,side,cy_,p,j in CRACK:
+        if g>=g0 and i-1<=j<=i: FXL.crack(c,side,cy_,p,g0,XL,XR)
+    for g0,x,y,R_,kd,vic,j in BOOM:
+        if g>=g0 and kd!='puff' and i-1<=j<=i: FXL.scorch(c,x,min(y,floor_y(j)-30),R_*.42 if kd=='bomb' else 62 if kd=='fire' else 46,g0)
+    if FX and RAGE[i]>0 and not fin: FXL.embers(c,skia.Rect.MakeLTRB(XL,top(i),XR,floor_y(i)),RAGE[i],t)
+    for j in range(max(0,i-1),min(NR,i+3)): floor(c,j,fr if j==i else (rooms[j]['frames'][-1] if j<i else None),k if j==i else (99 if j<i else -1),g)
     # Munch
     rest=(540,top(i)+118,.80); m=.08+.05*math.sin(t*5); front=False; chew=0; look=(0,.8); mx,my,ms=rest
     if fin:
@@ -195,6 +239,8 @@ def draw(c,g):
         rem=[v for n,v in b.items() if not v[5]]
         if rem: v=min(rem,key=lambda v:v[1]); dx,dy=v[0]-mx,v[1]-my; d=math.hypot(dx,dy)+1; look=(dx/d*.8,dy/d*.8)
         if i==0 and g<80: m=.55+.45*math.sin(g*.23)
+        for g0,vx,vy in SPITS:   # opens wide, spits, shuts
+            if -14<=g-g0<16: m=max(m,eas(-14,-3,g-g0)*(1-eas(4,16,g-g0))*.95); my-=10*math.sin(max(0,min(1,(g-g0+2)/10))*math.pi)
     mu=lambda: munch(c,mx,my,ms,m,look,t,(g%170)<6,chew,1 if (fin and BURP-34<=f<BURP) else 0)
     if not front and not fin: mu()
     if i>0: dyn(c,i-1,dict(rooms[i-1]['frames'][-1],ck=rooms[i-1]['frames'][-1]['ck']+f/60),None,999); gate(c,i-1,1)
@@ -207,6 +253,25 @@ def draw(c,g):
         if i+2<=NR: gate(c,i+2,0)
     else: mu(); gate(c,NR,0)
     left=[n for n,v in b.items() if not v[5]] if not fin else []
+    if not fin:
+        for q,(x,y,s_,tl) in enumerate(fr.get('bomb',[])): FXL.bomb(c,x,y,BR,s_ if k<0 else min(s_*2,2) if s_==2 else 0,tl,t,q)
+        for j in(i+1,i+2):
+            if j<NR:
+                for q,(x,y,s_,tl) in enumerate(rooms[j]['frames'][0].get('bomb',[])): FXL.bomb(c,x,y,BR,0,0,t,q)
+        for q,x,y,vx,vy in fr.get('fb',[]): FXL.fireball(c,x,y,FR,vx,vy,t,q)
+    if i>0:
+        for q,(x,y,s_,tl) in enumerate(rooms[i-1]['frames'][-1].get('bomb',[])): FXL.bomb(c,x,y,BR,2 if s_==2 else 0,0,t,q)
+    if FX:
+        for n,v in b.items():
+            sp=math.hypot(v[3],v[4])
+            if sp>(420 if n=='zip' else 620) and not(k>=0 and not fin and n==r['last']) and not(0<=k<50): FXL.trail(c,n,track(n,g,13 if n=='zip' else 10),CH[n][0],g)
+    if FX:
+        for d in range(13):
+            for x,y,p,n in SPARK.get(g-d,[]):
+                if not(0<=k<60): FXL.spark(c,x,y,d,p,C(*COL[n]),g-d)
+        for g0,x,y,R_,kd,vic,j in BOOM:
+            if kd=='touch' and 0<=g-g0<=34 and not(20<=k<60): FXL.boom(c,x,y,R_,kd,g-g0,g0)
+        if 'blaze' in b and not(not fin and k>=46 and r['last']=='blaze') and RAGE[i]: v=b['blaze']; FXL.flame(c,v[0],v[1],CH['blaze'][0],v[3],v[4],RAGE[i]*(1+.35*(HURT[g]['blaze']>0)),t)
     for n,v in b.items():
         if not fin and n==r['last'] and k>=46: continue
         safe=v[5]; sp=math.hypot(v[3],v[4]); mood='calm'
@@ -219,6 +284,20 @@ def draw(c,g):
         if fin and n!=win: lk=(0,-.6)
         if mood=='scared': d=math.hypot(mx-v[0],my-v[1])+1; lk=((mx-v[0])/d*.8,(my-v[1])/d*.8)
         s,a=SQ[g][n]; ball(c,n,v[0],v[1],CH[n][0],v[2],TILT[g][n],s if s>.04 else 0,a,mood,lk,t,(g+ORDER.index(n)*37)%190<6)
+        for g0 in SOOT.get(n,[]):
+            if 0<=g-g0<110: FXL.soot(c,v[0],v[1],CH[n][0],v[2],1-eas(70,110,g-g0),g0)
+    if FX:
+        if not fin and ep['fx'].get('dark')==i:
+            o=r['open']; a=0 if f<o+24 else (.25 if o+34<=f<o+46 else 1)
+            if k>=0: a*=1-eas(4,18,k)
+            HL=[(v[0],v[1],190 if not v[5] else 150,1) for v in b.values()]+[(mx-74,my-150,105,.95),(mx+74,my-150,105,.95),(fr['hole'][0],floor_y(i)+90,220,1)]+[(o_['x'],o_['y']+gate_y(i),o_['r']*2.1,.75) for o_ in room(i)[0] if o_['t']=='bumper']
+            FXL.lights(c,skia.Rect.MakeLTRB(-60,top(i)-400,1140,floor_y(i)+600),HL,a)
+        for g0,x,y,R_,kd,vic,j in BOOM:
+            if 0<=g-g0<=34 and not(20<=k<60) and kd!='touch': FXL.boom(c,x,y,R_,kd,g-g0,g0)
+        if not fin and i==NR-1 and 0<=k<16 and win=='zip' and win in b:
+            w=b[win]; rg=random.Random(g//2)
+            for q in range(5): a=rg.uniform(0,6.28); FXL.bolt(c,w[0]+math.cos(a)*50,w[1]+math.sin(a)*50,w[0]+math.cos(a)*230,w[1]+math.sin(a)*230,rg,7,int(255*(1-k/16)))
+        if 46<=k<62: u=(k-46)/16; c.drawCircle(lx,ly,120+620*u,P(0xffffffff,18*(1-u)+2,a=int(170*(1-u)**2)))
     if front: mu()
     if k>=46 and k<100:
         rg=random.Random(i); u=(k-46)/60
@@ -239,10 +318,18 @@ def draw(c,g):
         for s in ep['say']:
             if s['room']==7 and s['t']*60<=f<(s['t']+s['d'])*60 and s['who'] in b: v=b[s['who']]; bubble(c,s['text'],v[0],v[1]-90,f-s['t']*60)
     c.restore()
+    if FX:
+        if not fin and len(left)==2 and k<0 and f>r['open']: FXL.vignette(c,.30+.16*math.sin(f*.21)**2)
+        if 0<=k<50: FXL.vignette(c,.5*eas(0,10,k)*(1-eas(40,50,k)))
+        if 46<=k<51: c.drawRect(skia.Rect.MakeWH(1080,1920),P(0xffffffff,a=int(120*(1-(k-46)/5))))
+        if fin:
+            for q,(x,y,d) in enumerate(((250,520,4),(830,430,24),(520,300,52),(260,420,250),(830,380,275),(180,300,310),(880,300,335))): FXL.firework(c,x,y,f-d,C(*COL[('zip','splash','duchess','blaze','sprout','patch','zip')[q]]),q)
     hud(c,g,dead_at(g)) if not (fin and f>BURP+70) else None
     if not fin:
         if i==0: big(c,ep['hook'][0],820,120,g+9,C(255,226,70),84); big(c,ep['hook'][1],950,120,g-14,0xffffffff,84)
-        elif f<48: big(c,f"{len(b)} LEFT" if i<NR-1 else 'FINAL 2',760,130,f+2,C(255,226,70),36)
+        elif f<(58 if FX else 48):
+            big(c,f"{len(b)} LEFT" if i<NR-1 else 'FINAL 2',760,130,f+2,C(255,226,70),46 if FX else 36)
+            if ep.get('twist') and ep['twist'][i]: big(c,ep['twist'][i],890,92,f-6,0xffffffff,44)
         if 4<=k<44: big(c,r['last'].upper()+'!',560,150,k-4,0xffffffff,36)
         if 52<=k: big(c,r['last'].upper()+' IS OUT',1470,104,k-52,C(255,110,110),64); big(c,ep['quip'][r['last']],1565,62,k-60,0xffffffff,57)
     else:

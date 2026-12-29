@@ -40,7 +40,8 @@ for i,r in enumerate(R.rooms):
         if t-last.get(key,-9)<.075: continue
         last[key]=t; v=min(1,max(0,j-100)/900)**.7; p=max(-.6,min(.6,(x-540)/700))
         if t<op and v<.4: v*=.4
-        if kind==1: add(mix,t,mar(NOTE[n]*1.5,.18),.10+.22*v,p)
+        if kind==6: add(mix,t,thud(1.8),.2,p)
+        elif kind==1: add(mix,t,mar(NOTE[n]*1.5,.18),.10+.22*v,p)
         elif kind==2: add(mix,t,thud(1.5 if n in('zip','sprout') else .8 if n=='boulder' else 1.1),.12+.4*v,p)
         elif kind==3: add(mix,t,mar(NOTE[n]),.13+.33*v,p)
         elif kind==4: add(mix,t,bonk() if any(o['t']=='hammer' for o in R.room(i)[0]) else ms(mar(NOTE[n]*.75),.6*thud(1.3)),.16+.38*v,p)
@@ -58,6 +59,38 @@ for s in R.ep['say']:
     for k,ch in enumerate(s['text'][:11]):
         if ch.isalpha(): add(mix,t0+k*.07,blip(b*(1+.22*((ord(ch)*7)%5-2)/2)),.17)
 F=R.FIN/60; B=F+R.BURP/60
+if R.FX:   # sounds of the moving exit, the dark room and the fireworks
+    slam=ms(bonk()*.8,sweep(120,50,.25,14),noise(.09,1500,7000,45)*.6)
+    squeak=lambda: ms(sweep(700,1250,.09,6),np.pad(sweep(900,1500,.09,6),(int(.1*SR),0)))*.5
+    for i,r in enumerate(R.rooms):
+        t0=R.starts[i]/60; prev=0; E=R.EXIT[i]
+        for f,fr in enumerate(r['frames'][:r['lastf']]):
+            if E and E['m']!='sine' and fr['hole'][2] and not prev and f>r['open']: p=(fr['hole'][0]-540)/700; add(mix,t0+f/60,squeak(),.3,p); add(mix,t0+f/60,whoosh(.35),.22,p)
+            prev=fr['hole'][2] if E else 0
+        if E: add(mix,t0+r['lastf']/60+.03,slam,.5)
+        if len(r['exits'])>1:   # heartbeat while two are left
+            a=r['exits'][-2][0]+t0*0; t=a/60+.1
+            while t<r['lastf']/60-.15: add(mix,t0+t,sweep(75,45,.13,16),.55); add(mix,t0+t+.17,sweep(68,42,.12,18),.4); t+=.62
+        if R.ep['fx'].get('dark')==i: add(mix,t0+(r['open']+24)/60,sweep(700,60,.8,3),.35); add(mix,t0+(r['lastf']+6)/60,sweep(200,900,.18,8),.25)
+    tw=R.starts[-2]/60+R.rooms[-1]['lastf']/60; t=T(.5); add(mix,tw,bp(rs.randn(len(t)),1500,9000)*np.exp(-t*9)*(.4+.6*(rs.rand(len(t))>.5)),.35)
+    for d in(4,24,52,250,275,310,335):
+        t=F+d/60
+        if t+.4<R.NF/60: add(mix,t,sweep(900,2400,.34,2)*.5,.1); add(mix,t+22/60,ms(sweep(130,45,.3,10),noise(.5,1200,8000,9)*.6),.3)
+def blast(p=1): return ms(sweep(130*p,32,.7,6),noise(.55,60,900,7)*1.5,noise(.16,900,7000,26)*.8)
+fire=lambda d:(lambda n:bp(n,250,1800)*np.repeat(.5+rs.rand(len(n)//900+1),900)[:len(n)])(rs.randn(int(d*SR)))
+for g,x,y,rr,kd,vic,i in R.BOOM:
+    p=max(-.6,min(.6,(x-540)/700))
+    if kd=='bomb': add(mix,g/60,blast(),.85,p)
+    elif kd=='fire': add(mix,g/60,ms(blast(1.7)[:int(.35*SR)]*np.linspace(1,0,int(.35*SR)),noise(.2,2000,8000,18)*.4),.42,p)
+    elif kd=='touch': t=T(.35); add(mix,g/60,fire(.35)*np.exp(-t*9),.3,p)
+    else: add(mix,g/60,noise(.2,800,3000,16),.15,p)
+for g,vx,vy in R.SPITS: t=T(.45); add(mix,g/60-.03,fire(.45)*np.exp(-t*6)*np.minimum(1,t*60)+sweep(260,90,.45,9)*.7,.5,max(-.5,min(.5,vx/1500)))
+for i,r in enumerate(R.rooms):   # fuse hiss while a bomb is lit
+    pr=[0]*9
+    for f,fr in enumerate(r['frames'][:r['lastf']]):
+        for q,(x,y,s_,tl) in enumerate(fr.get('bomb',[])):
+            if s_==1 and pr[q]==0: d=max(.08,tl); t=T(d); add(mix,(R.starts[i]+f)/60,bp(rs.randn(len(t)),3500,11000)*np.minimum(1,t*50),.16,(x-540)/900); add(mix,(R.starts[i]+f)/60,sweep(900,1900,d,1)*.4,.2,(x-540)/900)
+            pr[q]=s_
 if R.ep.get('last'):
     for k,ch in enumerate(R.ep['last'][1][:11]):
         if ch.isalpha(): add(mix,B+118/60+k*.07,blip(NOTE[R.ep['last'][0]]*.62*(1+.22*((ord(ch)*7)%5-2)/2)),.17)
