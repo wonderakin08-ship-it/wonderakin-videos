@@ -80,7 +80,8 @@ def blast(p=1): return ms(sweep(130*p,32,.7,6),noise(.55,60,900,7)*1.5,noise(.16
 fire=lambda d:(lambda n:bp(n,250,1800)*np.repeat(.5+rs.rand(len(n)//900+1),900)[:len(n)])(rs.randn(int(d*SR)))
 for g,x,y,rr,kd,vic,i in R.BOOM:
     p=max(-.6,min(.6,(x-540)/700))
-    if kd=='bomb': add(mix,g/60,blast(),.85,p)
+    if kd=='belly': add(mix,g/60,lp(blast(.8),1400)*1.3,.95); add(mix,g/60+.35,burp()*.5,.35)
+    elif kd=='bomb': add(mix,g/60,blast(),.85,p)
     elif kd=='fire': add(mix,g/60,ms(blast(1.7)[:int(.35*SR)]*np.linspace(1,0,int(.35*SR)),noise(.2,2000,8000,18)*.4),.42,p)
     elif kd=='touch': t=T(.35); add(mix,g/60,fire(.35)*np.exp(-t*9),.3,p)
     else: add(mix,g/60,noise(.2,800,3000,16),.15,p)
@@ -91,6 +92,17 @@ for i,r in enumerate(R.rooms):   # fuse hiss while a bomb is lit
         for q,(x,y,s_,tl) in enumerate(fr.get('bomb',[])):
             if s_==1 and pr[q]==0: d=max(.08,tl); t=T(d); add(mix,(R.starts[i]+f)/60,bp(rs.randn(len(t)),3500,11000)*np.minimum(1,t*50),.16,(x-540)/900); add(mix,(R.starts[i]+f)/60,sweep(900,1900,d,1)*.4,.2,(x-540)/900)
             pr[q]=s_
+for i,r in enumerate(R.rooms):   # inhale, snap, gulp
+    pr=0
+    for f,fr in enumerate(r['frames'][:r['lastf']]):
+        s=fr['mu'][1]
+        if s>0 and pr==0:
+            L=next((q for q in range(f,r['lastf']) if r['frames'][q]['mu'][1]<=0),r['lastf'])-f; d=max(.15,L/60); t=T(d); n=rs.randn(len(t)); k=np.minimum(1,t/d*1.3); e=np.minimum(1,t*7)*np.minimum(1,(d-t)*9)
+            add(mix,(R.starts[i]+f)/60,(bp(n,250,900)*(1-k)+bp(n,900,4200)*k)*e+.10*np.sin(2*np.pi*np.cumsum(140+260*k)/SR)*e,.62)
+        pr=s
+    for f in r.get('gulps',[]): add(mix,(R.starts[i]+f)/60,sweep(420,110,.2,9),.7); add(mix,(R.starts[i]+f)/60+.12,np.concatenate([sweep(90+20*q,70+20*q,.09,6) for q in range(6)]),.5)
+for g,x,y,n in R.SNAPS: add(mix,g/60,ms(noise(.05,1200,6500,70),sweep(210,70,.12,22)),.75 if n else .4)
+if R.ep.get('hungry'): add(mix,66/60,whoosh(.42),.7); add(mix,91/60,crunch(),.7)
 if R.ep.get('last'):
     for k,ch in enumerate(R.ep['last'][1][:11]):
         if ch.isalpha(): add(mix,B+118/60+k*.07,blip(NOTE[R.ep['last'][0]]*.62*(1+.22*((ord(ch)*7)%5-2)/2)),.17)

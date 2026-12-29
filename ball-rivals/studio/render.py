@@ -75,6 +75,8 @@ if RAGE[2]:   # from room 3 on, whatever Blaze hits catches fire for a moment (p
         for f,kind,n,o,j,x,y in rr['hits']:
             if n=='blaze' and i>=2 and j>430 and kind in(2,3,4,5) and starts[i]+f-c0>16 and f<rr['lastf'] and y<floor_y(i)-40: c0=starts[i]+f; BOOM.append((c0,x,y,125,'touch',[],i))
 SPITS=[(starts[i]+f,vx,vy) for i,rr in enumerate(rooms) for f,vx,vy in rr.get('spits',[])]
+SNAPS=[(starts[i]+f,x,y,n) for i,rr in enumerate(rooms) for f,x,y,n in rr.get('snaps',[])]
+BELLY=[q[0] for q in BOOM if q[4]=='belly']
 SOOT={}
 for g_,x_,y_,R_,kd_,vic,i_ in BOOM:
     for n in vic: SOOT.setdefault(n,[]).append(g_); [HURT[q].__setitem__(n,max(HURT[q][n],g_+34-q)) for q in range(g_,min(NF,g_+34))]
@@ -200,7 +202,7 @@ def draw(c,g):
         zoom=eas(0,16,k)*(1-eas(60,86,k)); z=Z0+zoom*.55
         if 46<=k<66: shake=16*(1-(k-46)/20)
     for q in BOOM:
-        if 0<=g-q[0]<16 and q[4] in('bomb','fire'): shake=max(shake,(20 if q[4]=='bomb' else 8)*(1-(g-q[0])/16))
+        if 0<=g-q[0]<16 and q[4] in('bomb','fire','belly'): shake=max(shake,(8 if q[4]=='fire' else 20)*(1-(g-q[0])/16))
     if not fin and i==0 and g<24: z=Z0+.12*(1-ease(g/24))
     # screen y of the world origin line keeps focus point fixed, drifting to centre
     c.save(); c.clear(C(*[int(v*.4) for v in BG[i%8]]))
@@ -217,11 +219,13 @@ def draw(c,g):
     for g0,side,cy_,p,j in CRACK:
         if g>=g0 and i-1<=j<=i: FXL.crack(c,side,cy_,p,g0,XL,XR)
     for g0,x,y,R_,kd,vic,j in BOOM:
-        if g>=g0 and kd!='puff' and i-1<=j<=i: FXL.scorch(c,x,min(y,floor_y(j)-30),R_*.42 if kd=='bomb' else 62 if kd=='fire' else 46,g0)
+        if g>=g0 and kd not in('puff','belly') and i-1<=j<=i: FXL.scorch(c,x,min(y,floor_y(j)-30),R_*.42 if kd=='bomb' else 62 if kd=='fire' else 46,g0)
     if FX and RAGE[i]>0 and not fin: FXL.embers(c,skia.Rect.MakeLTRB(XL,top(i),XR,floor_y(i)),RAGE[i],t)
     for j in range(max(0,i-1),min(NR,i+3)): floor(c,j,fr if j==i else (rooms[j]['frames'][-1] if j<i else None),k if j==i else (99 if j<i else -1),g)
     # Munch
     rest=(540,top(i)+118,.80); m=.08+.05*math.sin(t*5); front=False; chew=0; look=(0,.8); mx,my,ms=rest
+    MU=None if fin else fr.get('mu'); cheek=0; sucking=0
+    if MU and ep.get('hungry') and ep['hungry'][i]: rest=(540,MU[0] if k<0 else r['frames'][r['lastf']]['mu'][0],.80); mx,my,ms=rest
     if fin:
         a=eas(70,110,f); mx,my,ms=540,FLOOR-1750+a*1000,.95; m=.08
         if f>=BURP-34: m=.1+.15*abs(math.sin(f*.5)); chew=math.sin(f*.8)
@@ -238,11 +242,23 @@ def draw(c,g):
     else:
         rem=[v for n,v in b.items() if not v[5]]
         if rem: v=min(rem,key=lambda v:v[1]); dx,dy=v[0]-mx,v[1]-my; d=math.hypot(dx,dy)+1; look=(dx/d*.8,dy/d*.8)
-        if i==0 and g<80: m=.55+.45*math.sin(g*.23)
+        if ep.get('hungry') and i==0 and g<100: m=.35+.3*math.sin(g*.2)*(g<56)+.6*eas(54,66,g) if g<91 else .04
+        elif i==0 and g<80: m=.55+.45*math.sin(g*.23)
+        if MU and f>r['open'] and ep.get('hungry') and ep['hungry'][i]:
+            sucking=MU[1]; m=max(m,sucking*(.86+.07*math.sin(g*.9))); mx+=5*sucking*math.sin(g*1.7)
+            gd=f-MU[3]
+            if 0<=gd<42: m=.05+.04*math.sin(g*1.1); cheek=.5+3.2*eas(10,42,gd)+.5*math.sin(g*1.3); chew=.6*math.sin(g*1.5); look=(0,.9*math.sin(g*.5))
+            elif 42<=gd<175: m=.9*(1-eas(10,40,gd-42))+.12; look=(.5*math.cos(g*.25),.5*math.sin(g*.25))
+            for g0,x,y,n in SNAPS:
+                if 0<=g-g0<12: m=.04; my+=16*math.sin((g-g0)/12*math.pi)
         for g0,vx,vy in SPITS:   # opens wide, spits, shuts
             if -14<=g-g0<16: m=max(m,eas(-14,-3,g-g0)*(1-eas(4,16,g-g0))*.95); my-=10*math.sin(max(0,min(1,(g-g0+2)/10))*math.pi)
-    mu=lambda: munch(c,mx,my,ms,m,look,t,(g%170)<6,chew,1 if (fin and BURP-34<=f<BURP) else 0)
+    def mu():
+        munch(c,mx,my,ms,m,look,t,(g%170)<6 and not cheek,chew,1 if (fin and BURP-34<=f<BURP) else cheek)
+        for g0 in BELLY:
+            if 0<=g-g0<175 and not fin: FXL.sooty(c,mx,my,ms,1-eas(120,175,g-g0),g-g0,m)
     if not front and not fin: mu()
+    if sucking>.05: FXL.wind(c,mx,my,sucking,g,XL,XR,floor_y(i))
     if i>0: dyn(c,i-1,dict(rooms[i-1]['frames'][-1],ck=rooms[i-1]['frames'][-1]['ck']+f/60),None,999); gate(c,i-1,1)
     if not fin:
         dyn(c,i,fr,r,f); 
@@ -299,6 +315,8 @@ def draw(c,g):
             for q in range(5): a=rg.uniform(0,6.28); FXL.bolt(c,w[0]+math.cos(a)*50,w[1]+math.sin(a)*50,w[0]+math.cos(a)*230,w[1]+math.sin(a)*230,rg,7,int(255*(1-k/16)))
         if 46<=k<62: u=(k-46)/16; c.drawCircle(lx,ly,120+620*u,P(0xffffffff,18*(1-u)+2,a=int(170*(1-u)**2)))
     if front: mu()
+    for g0,x,y,n in SNAPS:
+        if 0<=g-g0<22 and not(0<=k<60): FXL.snap(c,540,y-40 if n else y+10,g-g0,bool(n))
     if k>=46 and k<100:
         rg=random.Random(i); u=(k-46)/60
         for q in range(18):
@@ -326,7 +344,12 @@ def draw(c,g):
             for q,(x,y,d) in enumerate(((250,520,4),(830,430,24),(520,300,52),(260,420,250),(830,380,275),(180,300,310),(880,300,335))): FXL.firework(c,x,y,f-d,C(*COL[('zip','splash','duchess','blaze','sprout','patch','zip')[q]]),q)
     hud(c,g,dead_at(g)) if not (fin and f>BURP+70) else None
     if not fin:
-        if i==0: big(c,ep['hook'][0],820,120,g+9,C(255,226,70),84); big(c,ep['hook'][1],950,120,g-14,0xffffffff,84)
+        if i==0: 
+            if ep.get('hungry'):   # he inhales the title itself
+                e=max(0,min(1,(g-66)/24))**2; my_=(my-cy)*z
+                if e<1:
+                    for q_,(tx,ty,k_,co) in enumerate(((ep['hook'][0],820,g+9,C(255,226,70)),(ep['hook'][1],950,g-14,0xffffffff))): c.save(); c.translate(540,ty+(my_-ty)*e); c.rotate(e*(35 if q_ else -50)); c.scale(1-.93*e,1-.93*e+.5*e*(1-e)); c.translate(-540,-ty); big(c,tx,ty,120,k_,co); c.restore()
+            else: big(c,ep['hook'][0],820,120,g+9,C(255,226,70),84); big(c,ep['hook'][1],950,120,g-14,0xffffffff,84)
         elif f<(58 if FX else 48):
             big(c,f"{len(b)} LEFT" if i<NR-1 else 'FINAL 2',760,130,f+2,C(255,226,70),46 if FX else 36)
             if ep.get('twist') and ep['twist'][i]: big(c,ep['twist'][i],890,92,f-6,0xffffffff,44)

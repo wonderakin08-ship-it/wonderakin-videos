@@ -110,7 +110,7 @@ def star(x,y,R,r,n,rot,rg):
 def boom(c,x,y,R,kind,d,seed,word=True):
     """d frames since the bang"""
     if d>34: return
-    big=kind=='bomb'; rg=random.Random(seed); u=d/34; g=1-(1-min(1,d/7))**3; f=max(0,1-max(0,d-7)/11)
+    big=kind in('bomb','belly'); rg=random.Random(seed); u=d/34; g=1-(1-min(1,d/7))**3; f=max(0,1-max(0,d-7)/11)
     c.drawCircle(x,y,R*(.35+.95*(1-(1-u)**3)),P(0xffffffff,(20 if big else 11)*(1-u)**2+.5,a=int(230*(1-u))))
     if f>0:
         K=R*(.72 if big else .66)*g*(.5+.5*f)+1; rot=rg.uniform(0,1)
@@ -127,4 +127,33 @@ def soot(c,x,y,r,ang,a,seed):
     if a<=0: return
     c.save(); c.clipPath(skia.Path().addCircle(x,y,r-3),doAntiAlias=True); rg=random.Random(seed)
     for k in range(7): b=rg.uniform(0,6.28); q=rg.uniform(.45,.95)*r; c.drawCircle(x+math.cos(b)*q,y+math.sin(b)*q,rg.uniform(.22,.42)*r,P(C(34,28,40),a=int(150*a)))
+    c.restore()
+
+def wind(c,mx,my,s,g,XL,XR,yb):
+    """air rushing into his mouth: tapering streaks that speed up on the way, plus crumbs"""
+    rg=random.Random(11)
+    for q in range(30):
+        x0=rg.uniform(XL+20,XR-20); y0=my+rg.uniform(420,1050); ph=rg.uniform(0,1); sp=rg.uniform(.028,.05); u=(g*sp+ph)%1
+        if y0>yb-30: y0=yb-30
+        p=lambda e:(x0+(mx-x0)*e**1.6+22*math.sin(e*9+q)*(1-e),y0+(my+70-y0)*e**1.6)
+        a=int(200*s*min(1,u*5)*min(1,(1-u)*4)); pts=[p(max(0,u-.05*k)) for k in range(5)]
+        if a<=4: continue
+        for k in range(4): c.drawLine(*pts[k],*pts[k+1],P(0xffffffff,8*(1-k/4.5),a=a))
+        if q%4==0: x,y=p((u+.35)%1); c.save(); c.translate(x,y); c.rotate(g*13+q*50); z=8*s*(1-((u+.35)%1)*.5); c.drawRect(skia.Rect.MakeXYWH(-z,-z,2*z,2*z),P(C(255,206,90),a=a)); c.drawRect(skia.Rect.MakeXYWH(-z,-z,2*z,2*z),P(OUT,3,a=a)); c.restore()
+def snap(c,x,y,d,hit):
+    """teeth meet on air (or on a ball that gets knocked away)"""
+    u=d/22; R=(150 if hit else 105)*(.5+u); 
+    for k in range(10): b=k*math.pi/5+.2; c.drawLine(x+math.cos(b)*R*(.8+.3*u),y+math.sin(b)*R*(.8+.3*u),x+math.cos(b)*R*1.25,y+math.sin(b)*R*1.25,P(0xffffffff,11*(1-u)+1,a=int(255*(1-u))))
+    if hit: q=min(1,d/4)*(1-max(0,d-15)/7); c.save(); c.translate(x,y-20); c.rotate(-6); c.scale(max(.01,q),max(.01,q)); text(c,'SNAP!',0,30,104,0xffffffff,28); text(c,'SNAP!',0,30,104,C(255,110,110)); c.restore()
+def sooty(c,x,y,s,a,d,m):
+    """after the bomb went off in his mouth: blackened face, smoke from mouth and ears"""
+    if a<=0: return
+    c.save(); c.translate(x,y); c.scale(s,s); rg=random.Random(7); H=60+m*250; topy=-H*.55-190
+    for k in range(16):
+        b=rg.uniform(0,6.28); q=rg.uniform(.15,1); px,py=math.cos(b)*225*q,math.sin(b)*150*q+20
+        c.drawPath(star(px,py,rg.uniform(34,64),rg.uniform(24,40),8,b,rg),P(C(30,22,36),a=int(120*a)))
+    for sx in(-1,0,1):
+        for k in range(5):
+            u=(d*.018+k*.2+sx*.07)%1; r=(18+58*u); X=sx*250+30*math.sin(u*6+k)+sx*70*u; Y=(topy+70 if sx else 20)-260*u
+            c.drawCircle(X,Y,r,P(C(70,62,82),a=int(190*a*(1-u)*min(1,u*6)))); c.drawCircle(X-r*.2,Y-r*.2,r*.6,P(C(120,112,132),a=int(120*a*(1-u)*min(1,u*6))))
     c.restore()
