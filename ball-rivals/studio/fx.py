@@ -157,3 +157,78 @@ def sooty(c,x,y,s,a,d,m):
             u=(d*.018+k*.2+sx*.07)%1; r=(18+58*u); X=sx*250+30*math.sin(u*6+k)+sx*70*u; Y=(topy+70 if sx else 20)-260*u
             c.drawCircle(X,Y,r,P(C(70,62,82),a=int(190*a*(1-u)*min(1,u*6)))); c.drawCircle(X-r*.2,Y-r*.2,r*.6,P(C(120,112,132),a=int(120*a*(1-u)*min(1,u*6))))
     c.restore()
+
+def signs(c,two,y,d,t):
+    """the two boards above the holes. d = frames since the trick came out (negative: still a secret)"""
+    for q,(kind,x) in enumerate(sorted(two.items(),key=lambda v:v[1])):
+        fake=kind=='fake'; Y=y-262; f=1; new=d>=0
+        if 0<=d<14: f=abs(math.cos(math.pi*d/14)); new=d>=7
+        c.save(); c.translate(x,Y); c.rotate(3*math.sin(t*2.2+q*2)+(6*math.sin(d*.8)*math.exp(-d/18) if d>0 else 0))
+        for s in(-1,1): c.drawLine(s*52,-46,s*30,-96,P(OUT,7))
+        c.drawCircle(0,-98,9,P(OUT)); c.scale(max(.02,f),1)
+        col=C(255,206,70) if not new else C(240,70,84) if fake else C(60,190,96)
+        r=skia.Rect.MakeXYWH(-92,-48,184,96); p=skia.Path(); p.addRoundRect(r,20,20); ar=path((-30,44),(30,44),(0,82)); c.drawPath(ar,P(OUT,14)); c.drawPath(p,P(OUT,14)); c.drawPath(ar,P(col)); c.drawPath(p,P(col)); c.drawRoundRect(skia.Rect.MakeXYWH(-80,-40,160,11),5,5,P(0xffffffff,a=95))
+        if not new: text(c,'AB'[q],0,30,84,0xffffffff,14)
+        elif fake: text(c,'NOPE',0,22,58,0xffffffff,11)
+        else: text(c,'EXIT',0,22,62,0xffffffff,11)
+        c.restore()
+def curtain(c,x,y,HOLE,col,t):
+    """dark flap over each hole, so both look the same"""
+    e=HOLE/2-1; r=skia.Rect.MakeLTRB(x-e,y+2,x+e,y+94); c.drawRect(r,P(col)); c.save(); c.clipRect(r)
+    for k in range(-3,4): X=x+k*26+3*math.sin(t*2+k); c.drawLine(X,y,X+2*math.sin(t*2.4+k),y+96,P(shade((60,40,80),.5),6,a=90))
+    c.restore(); c.drawLine(x-e,y+3,x+e,y+3,P(C(255,214,60),9)); c.drawRect(r,P(OUT,5))
+def glove(c,x,y,d):
+    """boxing glove on a spring; d = frames since the punch"""
+    if d is None: return
+    h=(300*(1-(1-min(1,d/5))**2) if d<9 else 300*(1-min(1,(d-9)/15))**1.4); w=9*math.sin(d*1.6)*math.exp(-d/9); Y=y+60-h
+    if h<12: return
+    n=9; pts=[(x+(26 if k%2 else -26)*(1 if 0<k<n else 0)+w*(1-k/n),Y+(y+90-Y)*k/n) for k in range(n+1)]
+    for wd,col in((17,OUT),(8,C(196,200,216))):
+        for a,b in zip(pts,pts[1:]): c.drawLine(*a,*b,P(col,wd))
+    c.save(); c.translate(x+w,Y); g=path((-46,14),(-66,-60,-34,-92,8,-90),(66,-88,66,-20,44,14)); c.drawPath(g,P(C(238,56,66))); c.drawPath(g,P(OUT,8)); th=path((-40,-6),(-84,-22,-66,-66,-34,-46),(-22,-34,-26,-14,-40,-6)); c.drawPath(th,P(C(238,56,66))); c.drawPath(th,P(OUT,7)); c.drawOval(skia.Rect.MakeXYWH(2,-78,34,20),P(0xffffffff,a=130)); r=skia.Rect.MakeXYWH(-46,10,92,28); c.drawRoundRect(r,8,8,P(0xffffffff)); c.drawRoundRect(r,8,8,P(OUT,7)); c.restore()
+def pow_(c,x,y,d):
+    q=min(1,d/4)*(1-max(0,d-13)/7); R=128*q
+    if R<2: return
+    c.save(); c.translate(max(200,min(880,x)),y-150-d*2); c.rotate(-8); rg=random.Random(4); s=star(0,0,R*1.25,R*.8,11,.2,rg); c.drawPath(s,P(C(255,226,70))); c.drawPath(s,P(OUT,8)); c.scale(q,q); text(c,'POW!',0,28,84,0xffffffff,20); text(c,'POW!',0,28,84,C(238,56,66)); c.restore()
+
+LIT=[C(255,90,90),C(255,214,80),C(90,220,130),C(90,180,255),C(230,130,255)]
+def garland(c,x0,x1,y,seed):
+    """string of lights swagged under the gate"""
+    n=4; w=(x1-x0)/n
+    for k in range(n):
+        a=x0+k*w; c.drawPath(path((a,y),(a+w/2,y+74,a+w,y),close=False),P(OUT,6))
+        for j in range(1,6): u=j/6; X=a+w*u; Y=y+4*37*u*(1-u); col=LIT[(k*5+j+seed)%5]; c.drawCircle(X,Y+13,26,P(col,a=60)); c.drawOval(skia.Rect.MakeXYWH(X-9,Y+2,18,25),P(col)); c.drawOval(skia.Rect.MakeXYWH(X-9,Y+2,18,25),P(OUT,4))
+def snowcap(c,a,b,seed,s=1):
+    """snow lying on a surface from a (left) to b (right)"""
+    rg=random.Random(seed); L=math.hypot(b[0]-a[0],b[1]-a[1]); n=max(2,int(L/(44*s))); pt=lambda u,h:(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u-h)
+    p=skia.Path(); p.moveTo(*pt(0,-9*s))
+    for k in range(n): m=pt((k+.5)/n,rg.uniform(17,30)*s); e=pt((k+1)/n,(9 if k<n-1 else -9)*s); p.quadTo(*m,*e)
+    for k in range(n,0,-1): m=pt((k-.5)/n,-rg.uniform(14,26)*s); e=pt((k-1)/n,-9*s); p.quadTo(*m,*e)
+    p.close(); c.drawPath(p,P(OUT,9*s)); c.drawPath(p,P(C(246,250,255)))
+def santa(c,x,y,s,m,t):
+    H=60+m*250; top=-H*.55-190; w=6*math.sin(t*3); c.save(); c.translate(x,y); c.scale(s,s)
+    cone=path((-150,top-4),(-120,top-150,30,top-215),(150,top-205,208+w,top-70),(140,top-120,150,top-4)); c.drawPath(cone,P(C(222,44,58))); c.drawPath(cone,P(OUT,11)); c.drawCircle(208+w,top-62,34,P(C(246,250,255))); c.drawCircle(208+w,top-62,34,P(OUT,9))
+    for wd,col in((74,OUT),(54,C(246,250,255))): c.drawPath(path((-160,top+6),(0,top-34,160,top+6),close=False),P(col,wd))
+    c.restore()
+def party(c,x,y,r,tilt,col,t):
+    c.save(); c.translate(x,y); c.rotate(math.degrees(tilt)+10); c.scale(r/52,r/52); p=path((-25,-42),(0,-104),(25,-42),(0,-34,-25,-42)); c.drawPath(p,P(col)); c.save(); c.clipPath(p,doAntiAlias=True)
+    for k in range(4): c.drawLine(-34,-52-k*20,34,-64-k*20,P(0xffffffff,7))
+    c.restore(); c.drawPath(p,P(OUT,5)); c.drawCircle(0,-106,9,P(C(255,226,70))); c.drawCircle(0,-106,9,P(OUT,4)); c.restore()
+def snowball(c,x,y,r,vx,vy,t,seed):
+    sp=math.hypot(vx,vy)+1
+    for k in range(1,6): c.drawCircle(x-vx/sp*k*19,y-vy/sp*k*19,r*(1-k*.15),P(0xffffffff,a=120-20*k))
+    c.drawCircle(x,y,r,P(C(240,247,255))); c.drawCircle(x+6,y+7,r*.6,P(C(196,216,240),a=150)); c.drawCircle(x-7,y-8,r*.4,P(0xffffffff)); c.drawCircle(x,y,r,P(OUT,5))
+def snowpuff(c,x,y,R,d,seed):
+    rg=random.Random(seed); u=d/34; q=min(1,d/6)
+    for k in range(9): a=k*.7+rg.uniform(0,.5); z=R*.42*q*(1-u)*rg.uniform(.6,1); X,Y=x+math.cos(a)*R*.5*q,y+math.sin(a)*R*.5*q; c.drawCircle(X,Y,z,P(0xffffffff,a=int(235*(1-u))))
+    for k in range(14): a=rg.uniform(0,6.28); v=rg.uniform(.5,1.7)*R; s=rg.uniform(6,14)*(1-u*.6); X,Y=x+math.cos(a)*v*u*1.5,y+math.sin(a)*v*u*1.5+430*u*u; c.drawCircle(X,Y,s,P(0xffffffff,a=int(255*(1-u)))); c.drawCircle(X,Y,s,P(OUT,3,a=int(255*(1-u))))
+def snowfall(c,g,a=1):
+    rg=random.Random(21)
+    for k in range(70):
+        z=rg.uniform(.4,1); x=(rg.uniform(0,1130)+28*math.sin(g*.02*z+k)+g*.5*z)%1130-25; y=(rg.uniform(0,1960)+g*3.6*z)%1960-20; c.drawCircle(x,y,7.5*z,P(0xffffffff,a=int(210*z)))
+def nycard(c,q,f,win,ball,t,lines):
+    if q<=0: return
+    c.save(); c.translate(540,640); c.scale(q,q); R=skia.Rect.MakeXYWH(-430,-430,860,860); c.drawRoundRect(R,46,46,P(C(28,30,72))); c.drawRoundRect(R,46,46,P(C(255,226,70),9))
+    for k in range(14): X=-390+k*60; col=LIT[(k+f//14)%5]; c.drawCircle(X,-392,15,P(col)); c.drawCircle(X,392,15,P(LIT[(k+2+f//14)%5]))
+    z=1+.03*math.sin(t*6); c.save(); c.scale(z,z); text(c,'2027',0,-110,300,0xffffffff,44); text(c,'2027',0,-110,300,C(255,226,70)); c.restore()
+    ball(c,win,0,50,74,mood='happy',t=t); text(c,lines[0],0,212,66,0xffffffff); text(c,lines[1],0,272,42,C(150,240,140)); text(c,lines[2],0,350,48,C(255,226,70)); c.restore()

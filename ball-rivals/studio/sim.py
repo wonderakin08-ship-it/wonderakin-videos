@@ -13,13 +13,15 @@ BOMBS=[[]]*7; SPIT=[0]*7     # per room: bomb positions; frames between Munch's 
 BR=44; FR=30; BLAST=300
 HUNGRY=[None]*7   # per room: Munch creeps down and inhales. per/dur in frames, pw px/s2, drop px/s, feed = inhale number that also sucks in the bombs (0 = never)
 REST=118
-def setup(script): HUNGRY[:]=script.get('hungry',[None]*7); BOMBS[:]=script.get('bombs',[[]]*7); SPIT[:]=script.get('spit',[0]*7); WIN[1]=script.get('fav'); WIN[0]=script['winner'] if script.get('fav') else None; LAY[:]=script.get('rooms',list(range(7))); EXIT[:]=script.get('exit',[None]*7)
+TWO=[None]*7      # per room: two holes, {real:x, fake:x}. The fake one is a pit with a boxing glove on a spring
+KNOWS=[None]
+def setup(script): TWO[:]=script.get('two',[None]*7); KNOWS[0]=script.get('knows'); HUNGRY[:]=script.get('hungry',[None]*7); BOMBS[:]=script.get('bombs',[[]]*7); SPIT[:]=script.get('spit',[0]*7); WIN[1]=script.get('fav'); WIN[0]=script['winner'] if script.get('fav') else None; LAY[:]=script.get('rooms',list(range(7))); EXIT[:]=script.get('exit',[None]*7)
 def top(i): return i*PITCH            # antechamber top of room i
 def gate_y(i): return top(i)+ANTE
 def floor_y(i): return gate_y(i)+BODY # level of the hole
 def room(i):
     """obstacles, local coords: y from gate"""
-    o=[]; hole=540; guide=None; i=LAY[i]
+    o=[]; hole=540; guide=None; k_=i; i=LAY[i]
     if i==0:
         for r in range(4):
             for k in range(6 if r%2 else 5):
@@ -71,6 +73,7 @@ def room(i):
         hole=540
         o+=[dict(t='spin',x=540,y=220,L=170,n=2,w=2.6,p=0),dict(t='bumper',x=245,y=480,r=54),dict(t='bumper',x=835,y=480,r=54),
             dict(t='bumper',x=540,y=600,r=60),dict(t='bumper',x=380,y=770,r=48),dict(t='bumper',x=700,y=770,r=48)]
+    if TWO[k_]: o=[q for q in o if not(q['t']=='peg' and q['y']>600 and min(abs(q['x']-v) for v in TWO[k_].values())<125)]   # room for the signs
     return o,hole,guide
 def pose(o,t):
     if o['t']=='spin': return o['x'],o['y'],o['p']+o['w']*t
@@ -112,6 +115,11 @@ def run(args):
     if hat:
         hb=pymunk.Body(body_type=pymunk.Body.KINEMATIC); hb.position=(hat.x,fy); e=HOLE/2+10
         sp.add(hb,seg((-1500,0),(-e,0),14,.3,.35,2,hb),seg((e,0),(1500,0),14,.3,.35,2,hb),seg((-e,0),(-e,60),14,.2,.1,2,hb),seg((e,0),(e,60),14,.2,.1,2,hb))
+    elif TWO[i]:
+        a,b=sorted((TWO[i]['real'],TWO[i]['fake'])); e=HOLE/2; mid=(a+b)/2; fk=TWO[i]['fake']
+        st+=[seg((XL,fy-min(130,(a-e-XL)*.5)),(a-e-10,fy+4),14,.3,.1),seg((XR,fy-min(130,(XR-b-e)*.5)),(b+e+10,fy+4),14,.3,.1),
+             seg((a+e+10,fy+4),(mid,fy-min(120,(b-a-2*e)*.4)),14,.3,.1),seg((mid,fy-min(120,(b-a-2*e)*.4)),(b-e-10,fy+4),14,.3,.1),seg((fk-e,fy+84),(fk+e,fy+84),12,.1,.4)]
+        for q in(a-e-10,a+e+10,b-e-10,b+e+10): st.append(seg((q,fy),(q,fy+84),14,.2,.1))
     else: st+=[seg((XL,fy-min(150,(hl-XL)*.42)),(hl-10,fy+4),14,.3,.1),seg((XR,fy-min(150,(XR-hr)*.42)),(hr+10,fy+4),14,.3,.1),
          seg((hl-10,fy),(hl-10,fy+70),14,.2,.1),seg((hr+10,fy),(hr+10,fy+70),14,.2,.1)]
     st.append(seg((XL,gate_y(i+1)+12),(XR,gate_y(i+1)+12),12,.3,.6))
@@ -170,6 +178,11 @@ def run(args):
             if q['s']==0 and math.hypot(q['x']-x,q['y']-y)<R: q.update(s=1,t=.12)
         booms.append((f,x,y,R,kind,vic))
     H=HUNGRY[i]; my=top(i)+REST; suck=0.; stun=0; cut=-1; belly=[]; fly=[]; snaps=[]; gulps=[]; ncyc=0; safe_until={}
+    T2=TWO[i]; pit={}; punches=[]; pick={}; hit_n={n:0 for n in B}
+    def choose(n):
+        p=1. if n==KNOWS[0] else .15 if n==slowpoke else (.5 if not hit_n[n] else .72)
+        return T2['real'] if rnd.random()<p else T2['fake']
+    if T2: pick={n:choose(n) for n in B}
     out=[]; exits=[]; clock=0.; fr=0; slow={n:0. for n in B}; OPEN=int(.55*FPS) if i else int(1.5*FPS)
     frames=[]; last=None; bump={}; hopat={n:rnd.uniform(.1,.6) for n in B}; k_after=0
     for n,b in B.items(): b.velocity+=(rnd.uniform(-60,60),rnd.uniform(-120,0))
@@ -234,6 +247,16 @@ def run(args):
                     for n,b in B.items():
                         if n in exits: continue
                         d=b.position-pymunk.Vec2d(540,my); D=d.length; b.velocity+=d/D*(620*max(.35,1-D/1100)); b.angular_velocity+=d.x/60
+        if T2 and last is None:   # a ball in the wrong hole waits a moment, then the glove punches it out
+            for n,b in B.items():
+                if n in exits: continue
+                if abs(b.position.x-T2['fake'])<HOLE/2+12 and b.position.y>fy-22:
+                    pit[n]=pit.get(n,0)+1
+                    if pit[n]>=11:
+                        pit[n]=-20; hit_n[n]+=1; pick[n]=choose(n); b.velocity=pymunk.Vec2d(rnd.uniform(-190,190),-rnd.uniform(1180,1480)); b.angular_velocity=rnd.uniform(-14,14)
+                        punches.append((fr,n)); hits.append((fr,3,n,None,950,b.position.x,b.position.y))
+                elif pit.get(n,0)<0: pit[n]+=1
+                else: pit[n]=0
         if SPIT[i] and last is None and fr>=OPEN+40+nextspit[0]:   # Munch spits a fireball at someone still in the room
             nextspit[0]=fr-OPEN-40+int(SPIT[i]*rnd.uniform(.8,1.25)); tg=[b for n,b in B.items() if n not in exits and b.position.y>top(i)+520]
             if tg:
@@ -247,7 +270,7 @@ def run(args):
             if H and inroom and fr>OPEN+30 and p.y<top(i)+400 and b.velocity.y<0: b.velocity=pymunk.Vec2d(b.velocity.x,b.velocity.y*.8)   # nobody flies above his chin
             slow[n]=slow[n]+1/FPS if v.length<130 or (hat and abs(v.y)<45 and p.y>fy-90) else 0
             if fr>OPEN+10 and inroom and slow[n]>hopat[n]/CH[n][2]*(2.2 if n==slowpoke else .4 if n==WIN[0] and i<6 else .5 if n==WIN[1] else 1):
-                tx=hat.x+hat.v*.25 if hat else (guide(p.x,p.y-gy) if guide else hole)
+                tx=hat.x+hat.v*.25 if hat else pick[n] if T2 else (guide(p.x,p.y-gy) if guide else hole)
                 dx=tx-p.x; b.velocity=(math.copysign(min(420,120+abs(dx)*.9),dx)+rnd.uniform(-90,90),-rnd.uniform(220,480) if abs(dx)>50 else -80)
                 b.angular_velocity=b.velocity.x/60; slow[n]=0; hopat[n]=rnd.uniform(.12,.7)
             if not inroom and slow[n]>.5 and rnd.random()<.02: b.velocity=(rnd.uniform(-60,60),-rnd.uniform(150,300)); slow[n]=0
@@ -260,10 +283,10 @@ def run(args):
         if last is None and fr>OPEN+11*FPS: return None
         if last is not None:
             if tail==0: 
-                p=B[last].position; return dict(seed=seed,last=last,dur=(lastf-OPEN)/FPS,gap=(lastf-out[-2][0])/FPS if len(out)>1 else 0,h=fy-p.y,first=exits[0],exits=list(exits),my=round(my-top(i)),gulp=len(gulps),miss=sum(1 for q in snaps if q[3]),rob=max([y for f,n,y in robs if n==last and lastf-f<60] or [-999]))
+                p=B[last].position; return dict(seed=seed,last=last,dur=(lastf-OPEN)/FPS,gap=(lastf-out[-2][0])/FPS if len(out)>1 else 0,h=fy-p.y,first=exits[0],exits=list(exits),my=round(my-top(i)),gulp=len(gulps),pow=len(punches),lp=hit_n[last],miss=sum(1 for q in snaps if q[3]),rob=max([y for f,n,y in robs if n==last and lastf-f<60] or [-999]))
             if fr-lastf>=tail: break
     end={n:(b.position.x,b.position.y,b.velocity.x,b.velocity.y,b.angle,b.angular_velocity) for n,b in B.items() if n!=last}
-    return dict(room=i,frames=frames,hits=hits,lastf=lastf,last=last,exits=out,open=OPEN,end=end,booms=booms,spits=spits,snaps=snaps,gulps=gulps)
+    return dict(room=i,frames=frames,hits=hits,lastf=lastf,last=last,exits=out,open=OPEN,end=end,booms=booms,spits=spits,snaps=snaps,gulps=gulps,punches=punches)
 TAIL=132
 if __name__=='__main__':
     import json
@@ -275,8 +298,9 @@ if __name__=='__main__':
         res=[r for r in pool.imap_unordered(run,[(i,balls,s,False,0,order[i]) for s in range(script.get('seeds',480)*(5 if fav and i==6 else 3 if fav and i==0 else 1))],20) if r and r['last']!=script['winner']]
         if not res: sys.exit(f'room {i}: no seed')
         def sc(r):
-            h=r['h']; s=((5 if fav else 5 if HUNGRY[i] else 1.6) if r['last']==order[i] else 0)-abs(r['dur']-tgt)*(2.4 if fav and i==0 else 1.2)-(max(0,h-420)/150)-(3 if h<20 else 0)-max(0,r['gap']-1.2)*1.5
+            h=r['h']; s=((5 if fav else 5 if HUNGRY[i] or TWO[i] else 1.6) if r['last']==order[i] else 0)-abs(r['dur']-tgt)*(2.4 if fav and i==0 else 1.2)-(max(0,h-420)/150)-(3 if h<20 else 0)-max(0,r['gap']-1.2)*1.5
             if HUNGRY[i]: s+=min(2,r['miss'])*1.0+(2.5*min(1,r['gulp']) if HUNGRY[i].get('feed') else 0)
+            if TWO[i]: s+=.45*min(4,r['pow'])+1.2*min(1,r['lp'])+(1.0 if r['first']==KNOWS[0] else 0)
             if i<6 and r['first']==order[min(i+1,6)]: s+=.4
             if fav and i<6: s+=6*(r['first']==fav)-9*(r['last']==fav)
             if fav and i==6: s+=5*(r['rob']>-430)

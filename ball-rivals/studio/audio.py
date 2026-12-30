@@ -73,7 +73,7 @@ if R.FX:   # sounds of the moving exit, the dark room and the fireworks
             while t<r['lastf']/60-.15: add(mix,t0+t,sweep(75,45,.13,16),.55); add(mix,t0+t+.17,sweep(68,42,.12,18),.4); t+=.62
         if R.ep['fx'].get('dark')==i: add(mix,t0+(r['open']+24)/60,sweep(700,60,.8,3),.35); add(mix,t0+(r['lastf']+6)/60,sweep(200,900,.18,8),.25)
     tw=R.starts[-2]/60+R.rooms[-1]['lastf']/60; t=T(.5); add(mix,tw,bp(rs.randn(len(t)),1500,9000)*np.exp(-t*9)*(.4+.6*(rs.rand(len(t))>.5)),.35)
-    for d in(4,24,52,250,275,310,335):
+    for d in() if R.NY else (4,24,52,250,275,310,335):
         t=F+d/60
         if t+.4<R.NF/60: add(mix,t,sweep(900,2400,.34,2)*.5,.1); add(mix,t+22/60,ms(sweep(130,45,.3,10),noise(.5,1200,8000,9)*.6),.3)
 def blast(p=1): return ms(sweep(130*p,32,.7,6),noise(.55,60,900,7)*1.5,noise(.16,900,7000,26)*.8)
@@ -82,10 +82,11 @@ for g,x,y,rr,kd,vic,i in R.BOOM:
     p=max(-.6,min(.6,(x-540)/700))
     if kd=='belly': add(mix,g/60,lp(blast(.8),1400)*1.3,.95); add(mix,g/60+.35,burp()*.5,.35)
     elif kd=='bomb': add(mix,g/60,blast(),.85,p)
+    elif R.NY and kd in('fire','puff'): add(mix,g/60,noise(.22,300,2600,20),.45,p)
     elif kd=='fire': add(mix,g/60,ms(blast(1.7)[:int(.35*SR)]*np.linspace(1,0,int(.35*SR)),noise(.2,2000,8000,18)*.4),.42,p)
     elif kd=='touch': t=T(.35); add(mix,g/60,fire(.35)*np.exp(-t*9),.3,p)
     else: add(mix,g/60,noise(.2,800,3000,16),.15,p)
-for g,vx,vy in R.SPITS: t=T(.45); add(mix,g/60-.03,fire(.45)*np.exp(-t*6)*np.minimum(1,t*60)+sweep(260,90,.45,9)*.7,.5,max(-.5,min(.5,vx/1500)))
+for g,vx,vy in R.SPITS: t=T(.45); add(mix,g/60-.03,whoosh(.3)+0,.5) if R.NY else add(mix,g/60-.03,fire(.45)*np.exp(-t*6)*np.minimum(1,t*60)+sweep(260,90,.45,9)*.7,.5,max(-.5,min(.5,vx/1500)))
 for i,r in enumerate(R.rooms):   # fuse hiss while a bomb is lit
     pr=[0]*9
     for f,fr in enumerate(r['frames'][:r['lastf']]):
@@ -102,7 +103,10 @@ for i,r in enumerate(R.rooms):   # inhale, snap, gulp
         pr=s
     for f in r.get('gulps',[]): add(mix,(R.starts[i]+f)/60,sweep(420,110,.2,9),.7); add(mix,(R.starts[i]+f)/60+.12,np.concatenate([sweep(90+20*q,70+20*q,.09,6) for q in range(6)]),.5)
 for g,x,y,n in R.SNAPS: add(mix,g/60,ms(noise(.05,1200,6500,70),sweep(210,70,.12,22)),.75 if n else .4)
-if R.ep.get('hungry'): add(mix,66/60,whoosh(.42),.7); add(mix,91/60,crunch(),.7)
+for g,n,i in R.PUNCH: p=(R.TWO[i]['fake']-540)/700; add(mix,g/60-.06,sweep(180,700,.08,3),.35,p); add(mix,g/60,ms(blast(1.8)[:int(.2*SR)]*np.linspace(1,0,int(.2*SR)),bonk()*.6),.75,p); add(mix,g/60+.02,boing(.8),.5,p)
+for j in range(7):
+    if R.TWO[j]: add(mix,R.shown(j)/60,ms(mar(523,.3),np.pad(mar(392,.4),(int(.09*SR),0))),.25)
+if (R.ep.get('hungry') or [None])[0]: add(mix,66/60,whoosh(.42),.7); add(mix,91/60,crunch(),.7)
 if R.ep.get('last'):
     for k,ch in enumerate(R.ep['last'][1][:11]):
         if ch.isalpha(): add(mix,B+118/60+k*.07,blip(NOTE[R.ep['last'][0]]*.62*(1+.22*((ord(ch)*7)%5-2)/2)),.17)
@@ -119,6 +123,12 @@ add(mix,B+72/60,sweep(500,1000,.12,8),.25)
 # music: original bouncy loop; stops dead on every catch, one semitone higher per room
 BPM=138; bt=60/BPM; 
 kick=sweep(140,45,.2,14); hat=noise(.04,6000,14000,90); sn=ms(noise(.13,900,6000,28),.4*sweep(220,150,.1,25))
+bell=sum(np.sin(2*np.pi*f*T(.16))*np.exp(-T(.16)*34) for f in(5210,6340,7480,8820))*.35+noise(.16,5000,12000,40)*.5
+if R.NY:
+    for q in range(3): add(mix,F+(6+34*q)/60,mar(880,.4)+.5*mar(440,.4),.5)
+    for q in range(16):
+        t_=F+(86+q*21)/60
+        if t_+.5<R.NF/60: add(mix,t_,sweep(900,2400,.34,2)*.5,.07); add(mix,t_+22/60,ms(sweep(130,45,.3,10),noise(.5,1200,8000,9)*.6),.24)
 def pizz(f,d=.22): t=T(d); return sum(np.sin(2*np.pi*f*h*t)*np.exp(-t*(12+5*h))/h for h in(1,2,3,4))
 roots=[0,0,5,5,3,3,7,7]; mel=[[0,None,7,None,12,10,7,None],[None,3,None,7,10,None,7,3],[5,None,12,None,17,15,12,None],[None,8,None,12,15,None,12,8],[3,None,10,None,15,14,10,None],[None,7,None,10,14,None,10,7],[7,None,14,None,19,17,14,11],[7,11,14,17,19,None,None,None]]
 def loop(t0,t1,key,full=True):
@@ -130,6 +140,7 @@ def loop(t0,t1,key,full=True):
         if st in(0,4): add(mus,t,kick,.42)
         if st in(2,6): add(mus,t,sn,.13)
         add(mus,t,hat,.05,-.2)
+        if R.NY and st%2==0: add(mus,t,bell,.10 if st%4 else .16,.25)
         m=mel[bar][st]
         if full and m is not None: add(mus,t,mar(220*2**((key+m)/12),.25),.15,.15)
         k+=1
