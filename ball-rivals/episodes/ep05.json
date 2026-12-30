@@ -1,0 +1,233 @@
+{
+ "start": [
+  "duchess",
+  "patch",
+  "splash",
+  "boo",
+  "sprout",
+  "blaze",
+  "boulder",
+  "zip"
+ ],
+ "out": [
+  "duchess",
+  "splash",
+  "boo",
+  "blaze",
+  "boulder",
+  "zip",
+  "sprout"
+ ],
+ "winner": "patch",
+ "knows": "patch",
+ "rooms": [
+  0,
+  9,
+  8,
+  3,
+  0,
+  10,
+  11
+ ],
+ "bg": [
+  3,
+  4,
+  1,
+  0,
+  5,
+  2,
+  6,
+  7
+ ],
+ "prev": {
+  "duchess": 19,
+  "splash": 18,
+  "boo": 16,
+  "sprout": 15,
+  "blaze": 15,
+  "boulder": 15,
+  "patch": 15,
+  "zip": 15
+ },
+ "two": [
+  {
+   "real": 790,
+   "fake": 290
+  },
+  {
+   "real": 290,
+   "fake": 790
+  },
+  {
+   "real": 310,
+   "fake": 770
+  },
+  {
+   "real": 790,
+   "fake": 290
+  },
+  {
+   "real": 290,
+   "fake": 790
+  },
+  {
+   "real": 780,
+   "fake": 300
+  },
+  {
+   "real": 290,
+   "fake": 790
+  }
+ ],
+ "seeds": 400,
+ "dur": [
+  5.0,
+  5.4,
+  5.4,
+  5.4,
+  5.6,
+  5.6,
+  6.6
+ ],
+ "spit": [
+  0,
+  0,
+  0,
+  90,
+  0,
+  0,
+  0
+ ],
+ "bombs": [
+  [],
+  [],
+  [
+   [
+    190,
+    470
+   ]
+  ],
+  [],
+  [
+   [
+    540,
+    355
+   ],
+   [
+    540,
+    685
+   ]
+  ],
+  [],
+  []
+ ],
+ "hungry": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  {
+   "per": 150,
+   "dur": 44,
+   "pw": 2600,
+   "drop": 60
+  },
+  {
+   "per": 135,
+   "dur": 48,
+   "pw": 2800,
+   "drop": 80
+  }
+ ],
+ "fx": {
+  "two": 1
+ },
+ "hook": [
+  "ONE EXIT IS FAKE",
+  "A OR B?"
+ ],
+ "twist": [
+  null,
+  "HE SWAPPED THEM",
+  "AND A BOMB",
+  "MUNCH SPITS FIRE",
+  "TWO BOMBS",
+  "HE IS HUNGRY AGAIN",
+  "LAST CHANCE: A OR B?"
+ ],
+ "say": [
+  {
+   "room": 0,
+   "t": 0.25,
+   "d": 1.1,
+   "who": "duchess",
+   "text": "I only use real doors."
+  },
+  {
+   "room": 1,
+   "t": 0,
+   "d": 1.0,
+   "who": "patch",
+   "text": "No idea which one."
+  },
+  {
+   "room": 2,
+   "t": 0,
+   "d": 1.0,
+   "who": "boo",
+   "text": "Both look scary."
+  },
+  {
+   "room": 3,
+   "t": 0,
+   "d": 1.0,
+   "who": "blaze",
+   "text": "It is A. Easy."
+  },
+  {
+   "room": 4,
+   "t": 0,
+   "d": 1.0,
+   "who": "boulder",
+   "text": "I trust the sign."
+  },
+  {
+   "room": 5,
+   "t": 0,
+   "d": 1.0,
+   "who": "zip",
+   "text": "Too fast to read!"
+  },
+  {
+   "room": 6,
+   "t": 0,
+   "d": 1.0,
+   "who": "sprout",
+   "text": "Patch, which one?"
+  },
+  {
+   "room": 7,
+   "t": 0.3,
+   "d": 1.4,
+   "who": "patch",
+   "text": "I knew all along."
+  }
+ ],
+ "quip": {
+  "duchess": "THE CHAMP CURSE IS REAL",
+  "boo": "HE WAS RIGHT TO BE SCARED",
+  "splash": "CHEERFUL AND WRONG",
+  "blaze": "IT WAS B",
+  "boulder": "THE SIGN LIED",
+  "zip": "READ FASTER",
+  "sprout": "HE ASKED A PIRATE"
+ },
+ "table": "SEASON 1 · EPISODE 5",
+ "standings": null,
+ "cta": "WHO WINS EPISODE 6?",
+ "last": [
+  "patch",
+  "OOPS."
+ ]
+}

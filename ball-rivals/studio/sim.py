@@ -73,7 +73,7 @@ def room(i):
         hole=540
         o+=[dict(t='spin',x=540,y=220,L=170,n=2,w=2.6,p=0),dict(t='bumper',x=245,y=480,r=54),dict(t='bumper',x=835,y=480,r=54),
             dict(t='bumper',x=540,y=600,r=60),dict(t='bumper',x=380,y=770,r=48),dict(t='bumper',x=700,y=770,r=48)]
-    if TWO[k_]: o=[q for q in o if not(q['t']=='peg' and q['y']>600 and min(abs(q['x']-v) for v in TWO[k_].values())<125)]   # room for the signs
+    if TWO[k_]: o=[q for q in o if not(q['t'] in('peg','bumper') and q['y']>600 and min(abs(q['x']-v) for v in TWO[k_].values())<150)]   # room for the signs
     return o,hole,guide
 def pose(o,t):
     if o['t']=='spin': return o['x'],o['y'],o['p']+o['w']*t
