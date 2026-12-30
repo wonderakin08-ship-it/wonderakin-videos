@@ -1,0 +1,10 @@
+{"start":["duchess","splash","patch","blaze","sprout","boulder","zip","boo"],
+ "out":["blaze","splash","zip","boulder","duchess","boo","patch"],"winner":"sprout",
+ "dur":[5.2,5.6,5.6,5.4,5.6,5.6,7.0],
+ "hook":["LAST ONE OUT","GETS EATEN"],
+ "say":[{"room":0,"t":0.35,"d":1.1,"who":"blaze","text":"Easy."},{"room":1,"t":0.0,"d":0.9,"who":"sprout","text":"He ATE Blaze?!"},
+  {"room":2,"t":0.0,"d":0.9,"who":"zip","text":"Gotta go fast!"},{"room":3,"t":0.0,"d":0.9,"who":"boulder","text":"I do not rush."},
+  {"room":4,"t":0.0,"d":0.9,"who":"duchess","text":"Ladies first!"},{"room":5,"t":0.0,"d":0.9,"who":"boo","text":"I'm already a ghost"},
+  {"room":6,"t":0.0,"d":0.9,"who":"patch","text":"Sorry, kid."},{"room":7,"t":0.3,"d":1.3,"who":"sprout","text":"I... won?"},{"room":7,"t":3.9,"d":0.9,"who":"duchess","text":"EW."}],
+ "quip":{"blaze":"“EASY,” HE SAID","splash":"TASTES LIKE SODA","zip":"TOO FAST FOR THE EXIT","boulder":"EXTRA CRUNCHY","duchess":"DEMANDS A REFUND","boo":"BOO-HOO","patch":"NEVER SAW IT COMING"},
+ "table":"SEASON 1 · EPISODE 1","standings":null,"cta":"PICK YOUR BALL FOR EPISODE 2"}

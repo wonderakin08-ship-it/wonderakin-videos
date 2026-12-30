@@ -1,0 +1,10 @@
+{"start":["zip","patch","duchess","splash","boulder","boo","blaze","sprout"],
+"out":["zip","duchess","boulder","patch","sprout","boo","splash"],"winner":"blaze","ny":1,
+"rooms":[0,3,9,8,2,10,11],"seeds":420,"dur":[4.6,5.2,5.2,5.4,5.4,5.4,6.4],
+"spit":[0,70,0,60,0,75,65],"bombs":[[],[],[[385,860],[180,620]],[],[[640,470],[330,620]],[[190,540]],[[540,800]]],
+"fx":{"rage":[0,0,0,0.3,0.5,0.8,1.1,0.9]},
+"hook":["LAST ONE OUT","MISSES 2027"],
+"twist":[null,"SNOWBALL FIGHT","DO NOT TOUCH THE FIREWORKS","MORE SNOWBALLS","BLAZE IS WARMING UP","FIRE, SNOW, FIREWORKS","LAST SECONDS OF 2026"],
+"say":[{"room":0,"t":0.25,"d":1.0,"who":"zip","text":"See you next year!"},{"room":1,"t":0,"d":1.0,"who":"duchess","text":"Not in my hair."},{"room":2,"t":0,"d":1.0,"who":"boulder","text":"New me. Faster me."},{"room":3,"t":0,"d":1.0,"who":"patch","text":"I brought snacks."},{"room":4,"t":0,"d":1.0,"who":"sprout","text":"I will grow in 2027!"},{"room":5,"t":0,"d":1.0,"who":"boo","text":"Why is it so LOUD?"},{"room":6,"t":0,"d":1.0,"who":"splash","text":"No fire at my party."},{"room":7,"t":0.3,"d":1.4,"who":"blaze","text":"I light the fireworks!"}],
+"quip":{"zip":"NEXT YEAR CAME EARLY","duchess":"PARTY OVER","boulder":"MAYBE IN 2028","patch":"HE WAS THE SNACK","sprout":"STILL SNACK SIZE","boo":"VERY QUIET NOW","splash":"THE PARTY IS ON FIRE"},
+"table":"","standings":null,"cta":"","card":["BLAZE WINS!","PARTY RULES: 0 POINTS","WHO IS YOUR BALL FOR 2027?"],"last":["blaze","DOES IT COUNT?"]}

@@ -1,0 +1,217 @@
+{
+ "start": [
+  "zip",
+  "patch",
+  "duchess",
+  "splash",
+  "boulder",
+  "boo",
+  "blaze",
+  "sprout"
+ ],
+ "out": [
+  "zip",
+  "patch",
+  "boulder",
+  "blaze",
+  "sprout",
+  "splash",
+  "boo"
+ ],
+ "winner": "duchess",
+ "rooms": [
+  0,
+  2,
+  6,
+  1,
+  7,
+  8,
+  3
+ ],
+ "bg": [
+  1,
+  5,
+  0,
+  3,
+  2,
+  4,
+  6,
+  7
+ ],
+ "prev": {
+  "zip": 15,
+  "patch": 14,
+  "splash": 13,
+  "boulder": 13,
+  "blaze": 12,
+  "sprout": 11,
+  "duchess": 9,
+  "boo": 9
+ },
+ "seeds": 560,
+ "dur": [
+  5.2,
+  5.8,
+  6.0,
+  5.6,
+  6.0,
+  5.8,
+  6.6
+ ],
+ "hungry": [
+  {
+   "per": 150,
+   "dur": 36,
+   "pw": 2300,
+   "drop": 40,
+   "wait": 40
+  },
+  {
+   "per": 165,
+   "dur": 42,
+   "pw": 2400,
+   "drop": 50
+  },
+  {
+   "per": 135,
+   "dur": 46,
+   "pw": 2500,
+   "drop": 70,
+   "feed": 2
+  },
+  {
+   "per": 120,
+   "dur": 48,
+   "pw": 2700,
+   "drop": 85
+  },
+  {
+   "per": 135,
+   "dur": 50,
+   "pw": 2700,
+   "drop": 85
+  },
+  {
+   "per": 125,
+   "dur": 50,
+   "pw": 2800,
+   "drop": 95,
+   "feed": 2
+  },
+  {
+   "per": 120,
+   "dur": 58,
+   "pw": 3100,
+   "drop": 110
+  }
+ ],
+ "bombs": [
+  [],
+  [],
+  [
+   [
+    320,
+    480
+   ]
+  ],
+  [],
+  [],
+  [
+   [
+    190,
+    470
+   ]
+  ],
+  []
+ ],
+ "fx": {
+  "wind": 1
+ },
+ "hook": [
+  "MUNCH IS",
+  "EXTRA HUNGRY"
+ ],
+ "twist": [
+  null,
+  "HE CAN'T WAIT",
+  "SOMEONE LEFT A BOMB",
+  "HE IS COMING DOWN",
+  "HOLD ON TO SOMETHING",
+  "HE LEARNED NOTHING",
+  "DEEP BREATH..."
+ ],
+ "say": [
+  {
+   "room": 0,
+   "t": 0.25,
+   "d": 1.0,
+   "who": "zip",
+   "text": "I won. Relax."
+  },
+  {
+   "room": 1,
+   "t": 0,
+   "d": 1.0,
+   "who": "patch",
+   "text": "The champ got eaten. Again."
+  },
+  {
+   "room": 2,
+   "t": 0,
+   "d": 1.0,
+   "who": "boulder",
+   "text": "I am too heavy to fly."
+  },
+  {
+   "room": 3,
+   "t": 0,
+   "d": 1.0,
+   "who": "blaze",
+   "text": "Easy."
+  },
+  {
+   "room": 4,
+   "t": 0,
+   "d": 1.0,
+   "who": "sprout",
+   "text": "I weigh nothing!"
+  },
+  {
+   "room": 5,
+   "t": 0,
+   "d": 1.0,
+   "who": "splash",
+   "text": "Free wind! Wheee!"
+  },
+  {
+   "room": 6,
+   "t": 0,
+   "d": 1.0,
+   "who": "duchess",
+   "text": "The crown stays ON."
+  },
+  {
+   "room": 7,
+   "t": 0.3,
+   "d": 1.4,
+   "who": "duchess",
+   "text": "Chew with your mouth shut."
+  }
+ ],
+ "quip": {
+  "zip": "CHAMPIONS TASTE BEST",
+  "patch": "HE WAS TALKING",
+  "boulder": "HE FLEW",
+  "blaze": "HE SAID IT AGAIN",
+  "sprout": "BASICALLY A SNACK",
+  "splash": "WHEEE",
+  "boo": "SCARED TO THE END"
+ },
+ "table": "SEASON 1 · EPISODE 4",
+ "standings": null,
+ "cta": "WHO WINS EPISODE 5?",
+ "last": [
+  "duchess",
+  "HOW RUDE."
+ ]
+}
