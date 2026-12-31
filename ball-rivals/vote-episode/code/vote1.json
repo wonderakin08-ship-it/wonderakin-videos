@@ -1,0 +1,223 @@
+{
+ "start": [
+  "zip",
+  "patch",
+  "duchess",
+  "splash",
+  "boulder",
+  "boo",
+  "blaze",
+  "sprout"
+ ],
+ "out": [
+  "duchess",
+  "boulder",
+  "patch",
+  "boo",
+  "splash",
+  "sprout",
+  "blaze",
+  "zip"
+ ],
+ "winner": "boo",
+ "vote": 1,
+ "share": 12,
+ "open0": 146,
+ "fin": 11.0,
+ "rooms": [
+  0,
+  9,
+  3,
+  8,
+  10,
+  4,
+  11,
+  1
+ ],
+ "bg": [
+  3,
+  0,
+  5,
+  1,
+  4,
+  2,
+  7,
+  6
+ ],
+ "seeds": 700,
+ "dur": [
+  4.2,
+  4.6,
+  4.6,
+  4.6,
+  4.8,
+  4.8,
+  5.0,
+  6.2
+ ],
+ "hold": [
+  34,
+  30,
+  30,
+  48,
+  30,
+  30,
+  30,
+  46
+ ],
+ "saved": [
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0
+ ],
+ "stop": [
+  0.72,
+  0.4,
+  0.62,
+  0.45,
+  0.72,
+  0.675,
+  0.21,
+  0.475
+ ],
+ "spit": [
+  0,
+  0,
+  0,
+  0,
+  90,
+  0,
+  70,
+  0
+ ],
+ "bombs": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   [
+    190,
+    560
+   ]
+  ],
+  [],
+  []
+ ],
+ "hungry": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "fx": {
+  "vote": 1
+ },
+ "hook": [
+  "YOUR COMMENT",
+  "CHANGES THE ODDS"
+ ],
+ "twist": [
+  null,
+  "NO VOTES YET: 12% EACH",
+  "MUNCH IS WATCHING",
+  "WHO NEEDS A SHIELD?",
+  "BOO IS STILL HERE",
+  "CAREFUL: BOMB",
+  "MUNCH SPITS FIRE",
+  "THE UNDERDOG IS IN"
+ ],
+ "say": [
+  {
+   "room": 1,
+   "t": 0,
+   "d": 1.0,
+   "who": "boulder",
+   "text": "12%? I am a rock."
+  },
+  {
+   "room": 2,
+   "t": 0,
+   "d": 1.0,
+   "who": "patch",
+   "text": "I like my odds."
+  },
+  {
+   "room": 3,
+   "t": 0,
+   "d": 1.0,
+   "who": "boo",
+   "text": "I never get lucky."
+  },
+  {
+   "room": 4,
+   "t": 0,
+   "d": 1.0,
+   "who": "boo",
+   "text": "I am ALIVE?!"
+  },
+  {
+   "room": 5,
+   "t": 0,
+   "d": 1.0,
+   "who": "sprout",
+   "text": "Small but safe!"
+  },
+  {
+   "room": 6,
+   "t": 0,
+   "d": 1.0,
+   "who": "blaze",
+   "text": "I need no votes."
+  },
+  {
+   "room": 7,
+   "t": 0,
+   "d": 1.0,
+   "who": "zip",
+   "text": "Easy win."
+  },
+  {
+   "room": 8,
+   "t": 0.3,
+   "d": 1.4,
+   "who": "boo",
+   "text": "I got lucky!"
+  }
+ ],
+ "quip": {
+  "duchess": "NOBODY VOTED YET",
+  "boulder": "ROCKS GET EATEN TOO",
+  "patch": "BAD ODDS, CAPTAIN",
+  "splash": "DOWN THE DRAIN",
+  "sprout": "SO CLOSE TO GREEN",
+  "blaze": "HE NEEDED VOTES",
+  "zip": "THE FAVORITE FALLS"
+ },
+ "savequip": "12% WAS ENOUGH",
+ "table": "",
+ "standings": null,
+ "cta": "",
+ "card": [
+  "YOUR TURN!",
+  "COMMENT ONE NAME",
+  "30% OF THE COMMENTS",
+  "= 30% SHIELD NEXT TIME",
+  "1 PERSON = 1 VOTE. MAX 60%.",
+  "VOTES CLOSE 48H AFTER POSTING"
+ ],
+ "last": [
+  "boo",
+  "SAVE ME AGAIN?"
+ ]
+}
